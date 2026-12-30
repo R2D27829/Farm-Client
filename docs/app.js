@@ -306,10 +306,109 @@
     } catch { return false; }
   }
 
+  function detectUserOs(hintArch) {
+    const ua = navigator.userAgent || '';
+    const plt = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    const comb = plt + ' ' + ua;
+    const isIpad = /MacIntel/i.test(plt) && (navigator.maxTouchPoints || 0) > 1;
+    let os = 'windows';
+    if (/Android/i.test(ua)) os = 'android';
+    else if (isIpad || /iPhone|iPad|iPod/i.test(ua)) os = 'ios';
+    else if (/Mac/i.test(comb)) os = 'mac';
+    else if (/Linux|X11|CrOS/i.test(comb)) os = 'linux';
+
+    const a = String(hintArch || '').toLowerCase();
+    let arch = '';
+    if (a === 'arm' || a === 'arm64' || /arm64|aarch64|apple silicon/i.test(comb)) arch = 'ARM64';
+    else if (a === 'x86' || a === 'x86_64' || /x86_64|win64|wow64|amd64|x64/i.test(comb)) arch = 'x64';
+    return { os, arch };
+  }
+
+  function updateHeroDownload(assets, hintArch) {
+    const btn = $('#hero-dl');
+    const lbl = $('#hero-dl-label');
+    const meta = $('#hero-dl-meta');
+    if (!btn || !lbl) return;
+
+    const { os, arch } = detectUserOs(hintArch);
+    const pick = (list) => {
+      if (!list.length) return null;
+      const latestVer = list[0].ver;
+      const latest = list.filter((x) => x.ver === latestVer);
+      if (arch) {
+        const match = latest.find((x) => !/legacy/i.test(x.name) && x.arch === arch);
+        if (match) return match;
+      }
+      return latest.find((x) => !/legacy/i.test(x.name) && x.arch === 'x64')
+        || latest.find((x) => !/legacy/i.test(x.name))
+        || latest[0];
+    };
+
+    const byOs = (key) => assets.filter((x) => x.p === key);
+
+    if (os === 'ios') {
+      btn.href = '#downloads';
+      lbl.textContent = 'Выбрать систему';
+      if (meta) meta.textContent = 'iOS не поддерживается · Windows · macOS · Linux · Android';
+      return;
+    }
+
+    if (os === 'android') {
+      const a = pick(byOs('android'));
+      if (a) {
+        btn.href = a.url;
+        lbl.textContent = 'Скачать для Android';
+        if (meta) meta.textContent = `Farm Client v${a.ver} · APK · ${fmtMb(a.size)}`;
+        return;
+      }
+    }
+
+    if (os === 'linux') {
+      const a = pick(byOs('linux'));
+      if (a) {
+        btn.href = a.url;
+        lbl.textContent = `Скачать для Linux${a.arch ? ' ' + a.arch : ''}`;
+        if (meta) meta.textContent = `Farm Client v${a.ver} · AppImage · ${a.arch || 'Linux'} · ${fmtMb(a.size)}`;
+        return;
+      }
+    }
+
+    if (os === 'mac') {
+      const macList = byOs('mac');
+      if (macList.length && arch) {
+        const latestVer = macList[0].ver;
+        const a = macList.find((x) => x.ver === latestVer && x.arch === arch);
+        if (a) {
+          btn.href = a.url;
+          lbl.textContent = `Скачать для macOS (${arch === 'ARM64' ? 'Apple Silicon' : 'Intel'})`;
+          if (meta) meta.textContent = `Farm Client v${a.ver} · DMG · ${arch} · ${fmtMb(a.size)}`;
+          return;
+        }
+      }
+      btn.href = '#downloads';
+      lbl.textContent = 'Выбрать сборку macOS';
+      if (meta) meta.textContent = macList.length ? `Farm Client v${macList[0].ver} · Intel x64 и Apple Silicon ARM64` : 'Windows · macOS · Linux · Android';
+      return;
+    }
+
+    // Windows: fresh PC needs base 1.37.1 before updating to 1.38.0
+    const winAll = byOs('windows');
+    const winBase = winAll.filter((x) => x.ver !== '1.38.0');
+    const a = pick(winBase.length ? winBase : winAll);
+    if (a) {
+      btn.href = a.url;
+      lbl.textContent = `Установить для Windows${a.arch ? ' ' + a.arch : ''}`;
+      if (meta) {
+        meta.textContent = winAll[0]?.ver === '1.38.0' && a.ver !== '1.38.0'
+          ? `Новый ПК: база ${a.ver} · ${a.arch || 'x64'} · обновление 1.38.0 — ниже`
+          : `Farm Client v${a.ver} · ${a.arch || 'x64'} · ${fmtMb(a.size)}`;
+      }
+    }
+  }
+
   function renderDownloads(releases) {
     const grid = $('#dl-grid');
-    if (!grid) return;
-    grid.textContent = '';
+    if (grid) grid.textContent = '';
 
     const stable = (Array.isArray(releases) ? releases : [])
       .filter((r) => r && !r.draft && !r.prerelease && !/(alpha|beta|rc|preview)/i.test(r.tag_name || ''))
@@ -324,6 +423,16 @@
         assets.push({ p, ver, name: a.name, arch: detectArch(a.name), size: a.size, url: a.browser_download_url });
       }
     }
+
+    // Immediately detect OS for hero CTA, then refine with high-entropy arch if available
+    updateHeroDownload(assets, '');
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then((hv) => {
+        if (hv && hv.architecture) updateHeroDownload(assets, hv.architecture);
+      }).catch(() => {});
+    }
+
+    if (!grid) return;
 
     for (const meta of OS_META) {
       const group = assets.filter((x) => x.p === meta.key);
