@@ -391,15 +391,18 @@
       return;
     }
 
-    // Windows: fresh PC needs base 1.37.1 before updating to 1.38.0
+    // Windows: v1.39.0+ is a full standalone installer with bundled addons
     const winAll = byOs('windows');
-    const winBase = winAll.filter((x) => x.ver !== '1.38.0');
-    const a = pick(winBase.length ? winBase : winAll);
+    const latestWinVer = winAll[0]?.ver || '';
+    const winPool = latestWinVer === '1.38.0'
+      ? winAll.filter((x) => x.ver !== '1.38.0')
+      : winAll;
+    const a = pick(winPool.length ? winPool : winAll);
     if (a) {
       btn.href = a.url;
       lbl.textContent = `Установить для Windows${a.arch ? ' ' + a.arch : ''}`;
       if (meta) {
-        meta.textContent = winAll[0]?.ver === '1.38.0' && a.ver !== '1.38.0'
+        meta.textContent = latestWinVer === '1.38.0' && a.ver !== '1.38.0'
           ? `Новый ПК: база ${a.ver} · ${a.arch || 'x64'} · обновление 1.38.0 — ниже`
           : `Farm Client v${a.ver} · ${a.arch || 'x64'} · ${fmtMb(a.size)}`;
       }
