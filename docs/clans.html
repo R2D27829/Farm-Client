@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кланы — Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#08080a">
+<title>Кланы — Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#000000">
 <script src="fc.js?v=1380-design1"></script><script src="clans.js?v=3"></script><link rel="stylesheet" href="cookie-notice.css?v=1">
-<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head><body class="site-inner">
+<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2">  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="oled-theme.css?v=30">
+  <meta name="description" content="Кланы Farm Client: лидер, роли, общий чат, приглашения в мир и трофеи за часы в игре.">
+  <link rel="canonical" href="https://r2d27829.github.io/Farm-Client/clans.html">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Farm Client"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Кланы — Farm Client"><meta property="og:description" content="Кланы Farm Client: лидер, роли, общий чат, приглашения в мир и трофеи за часы в игре."><meta property="og:url" content="https://r2d27829.github.io/Farm-Client/clans.html"><meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp">
+</head><body class="site-inner">
+  <script src="oled-shell.js?v=30"></script>
 <main class="wrap" style="max-width:900px">
-  <h1>🛡️ Кланы</h1>
-  <p class="muted small">Как в Clash Royale: лидер, соруководители, старейшины, общий чат, приглашения в мир и 🏆 трофеи за часы в игре. То же самое — в лаунчере: Друзья → Клан.</p>
+  <h1><svg style="width:28px;height:28px;vertical-align:-5px;margin-right:8px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Кланы</h1>
+  <p class="muted small">Как в Clash Royale: лидер, соруководители, старейшины, общий чат, приглашения в мир и трофеи за часы в игре. То же самое — в лаунчере: Друзья → Клан.</p>
   <section class="card" id="root"><p class="muted">Загрузка…</p></section>
   <section class="card hidden" id="nologin"><p>Чтобы вступить в клан, войди в кабинет.</p><a class="btn gold sm" href="account.html" style="margin-top:12px">Войти</a></section>
 </main>
@@ -18,4 +24,4 @@ else FarmClans.mount(document.getElementById('root'), (m, p, body) => FC.api(m, 
 });
 </script>
 <script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script></body></html>
+<script src="legal-links.js?v=26" defer></script></body></html>

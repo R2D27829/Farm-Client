@@ -4,7 +4,7 @@
     const app = !!window.FarmApp && /FarmClientApp\//.test(navigator.userAgent);
     const stored = 'fc_app_handoff_v1', browserKey = 'fc_browser_app_handoff_v1';
     const preferred = new URLSearchParams(location.search).get('login_provider') || '';
-    const allowedProviders = ['google', 'discord', 'telegram', 'vk'];
+    const allowedProviders = ['google', 'discord', 'telegram'];
     const q = new URLSearchParams(location.search);
     let browserId = q.get('app_login') || sessionStorage.getItem(browserKey) || '';
     if (!/^app_[A-Za-z0-9_-]{24}$/.test(browserId))
@@ -137,7 +137,7 @@
     }
     if (app) {
         heading.textContent = 'Вход в приложении';
-        setNote('Войди через обычный браузер: Google, Discord, Telegram, VK или почта. Аккаунт и лицензия останутся теми же.');
+        setNote('Войди через обычный браузер: Google, Discord, Telegram или почта. Аккаунт и лицензия останутся теми же.');
         button.textContent = 'Войти через браузер';
         button.onclick = start;
         (_a = document.getElementById('login')) === null || _a === void 0 ? void 0 : _a.prepend(card);

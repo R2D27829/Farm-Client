@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Farm-Client/admin.html
+Disallow: /Farm-Client/coin-admin.html
+
+Sitemap: https://r2d27829.github.io/Farm-Client/sitemap.xml

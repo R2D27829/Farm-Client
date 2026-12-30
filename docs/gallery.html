@@ -1,16 +1,107 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Галерея — темы, конфиги и сборки Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#08080a">
+<title>Галерея — темы, конфиги и сборки Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#000000">
 <script src="fc.js?v=1380-design1"></script>
-<style>.tabs{display:flex;gap:6px;margin:18px 0}.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit}.tabs button.on{color:#1a1407;background:var(--gold);border-color:var(--gold);font-weight:700}
-.item h3{font-size:16px;margin:6px 0 4px}.item p{color:var(--muted);font-size:13.5px;min-height:20px;white-space:pre-wrap}.item .row{margin-top:12px}.lk{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}.lk.on{border-color:#e0556b;color:#ff7b8f}.cms{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px}.cms .c{font-size:13px}.cms .c b{color:var(--gold)}.cms .c button{background:none;border:0;color:var(--muted);cursor:pointer}.vbadge{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#1a1407;font-size:10px;font-weight:900;vertical-align:middle}.author-tag{display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid rgba(242,181,68,.3);background:rgba(242,181,68,.1);color:var(--gold);font-size:11px;font-weight:700}.author-tag.personal{border-color:var(--line);background:none;color:var(--muted)}[hidden]{display:none!important}</style><link rel="stylesheet" href="community.css?v=1"><script src="packs.js?v=1"></script><link rel="stylesheet" href="cookie-notice.css?v=1">
-<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head><body class="site-inner">
+<style>
+.gl-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 22px}
+.tabs{display:inline-flex;gap:6px;margin:0}
+.tabs button{display:inline-flex;align-items:center;gap:7px;background:#000;border:1px solid var(--border);color:var(--text-dim);padding:8px 15px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;transition:border-color 160ms ease,color 160ms ease,background-color 160ms ease}
+.tabs button:hover{color:#fff;border-color:var(--border-strong)}
+.tabs button.on{color:#000;background:var(--gold);border-color:var(--gold);font-weight:600}
+.tabs button svg,.gl-ico{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gl-search{position:relative;flex:1;min-width:200px}
+.gl-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-muted);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gl-search input{width:100%;padding:9px 14px 9px 36px !important;margin:0 !important}
+#sort{padding:9px 14px !important;min-width:142px}
+
+.grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:620px){.grid{grid-template-columns:1fr !important}}
+
+.item{display:flex;flex-direction:column;margin:0 !important;padding:14px !important;border-radius:14px !important;overflow:hidden}
+/* Live mini-launcher theme preview */
+.tprev{position:relative;height:122px;border-radius:10px;border:1px solid rgb(255 255 255 / 0.10);overflow:hidden;margin-bottom:12px;background:var(--tp-bg,#050507);display:flex;font-family:var(--font-mono)}
+.tprev-side{width:34px;border-right:1px solid rgb(255 255 255 / 0.08);background:var(--tp-side,rgb(0 0 0 / 0.35));display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;flex-shrink:0}
+.tprev-side i{width:14px;height:4px;border-radius:2px;background:rgb(255 255 255 / 0.16)}
+.tprev-side i.act{height:14px;width:14px;border-radius:4px;background:var(--tp-acc,#e0b458);box-shadow:0 0 10px var(--tp-glow,rgb(224 180 88 / 0.35))}
+.tprev-main{flex:1;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse 90% 80% at 85% 0%,var(--tp-glow,rgb(224 180 88 / 0.22)),transparent 70%)}
+.tprev-top{display:flex;align-items:center;justify-content:space-between;font-size:8.5px;letter-spacing:.06em;color:rgb(255 255 255 / 0.65)}
+.tprev-dots{display:inline-flex;gap:4px}
+.tprev-dots b{width:5px;height:5px;border-radius:50%;background:rgb(255 255 255 / 0.22)}
+.tprev-cards{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin:6px 0}
+.tprev-card{height:36px;border-radius:6px;background:var(--tp-panel,rgb(255 255 255 / 0.05));border:1px solid rgb(255 255 255 / 0.08);padding:6px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.tprev-card u{display:block;height:3px;border-radius:2px;background:rgb(255 255 255 / 0.24);text-decoration:none}
+.tprev-card u.short{width:58%;background:rgb(255 255 255 / 0.14)}
+.tprev-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tprev-sw{display:inline-flex;gap:4px}
+.tprev-sw b{width:11px;height:11px;border-radius:50%;border:1px solid rgb(255 255 255 / 0.22)}
+.tprev-play{padding:3px 10px;border-radius:999px;font-size:8px;font-weight:700;letter-spacing:.05em;background:var(--tp-acc,#e0b458);color:var(--tp-ink,#000)}
+
+/* Config & Pack previews */
+.cprev{height:122px;border-radius:10px;border:1px solid rgb(255 255 255 / 0.09);margin-bottom:12px;background:#040406;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);overflow:hidden}
+.cprev-row{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:6px;background:rgb(255 255 255 / 0.03);border:1px solid rgb(255 255 255 / 0.06)}
+.cprev-row b{color:var(--gold);font-weight:500;font-size:9.5px}
+.pprev{height:122px;border-radius:10px;border:1px solid rgb(255 255 255 / 0.09);margin-bottom:12px;background:#040406;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+.pprev img{width:100%;height:100%;object-fit:cover;display:block}
+.pprev svg{width:34px;height:34px;stroke:var(--gold);opacity:.65;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+.item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--text-muted);margin-bottom:6px}
+.item h3{font-size:16px;margin:2px 0 4px;font-family:var(--font-sans);font-weight:600}
+.item p{color:var(--text-dim);font-size:13px;line-height:1.48;min-height:38px;white-space:pre-wrap;margin:0 0 12px}
+.item-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.item-launch{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:#fff !important;color:#000 !important;text-decoration:none !important;transition:background-color 150ms ease}
+.item-launch:hover{background:#e6eaf2 !important;color:#000 !important}
+:root[data-ui="classic"] .item-launch{background:#f0c259 !important;color:#000 !important}
+.item-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+.item-bar-left,.item-bar-right{display:inline-flex;align-items:center;gap:6px}
+.ibtn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 9px;border-radius:999px;background:#000;border:1px solid var(--border);color:var(--text-dim);font:inherit;font-family:var(--font-mono);font-size:11.5px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color 150ms ease,color 150ms ease}
+.ibtn:hover{color:#fff;border-color:var(--border-strong)}
+.ibtn.on{border-color:#e0556b;color:#ff7b8f}
+.ibtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ibtn.on svg{fill:#ff7b8f}
+.icnt{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+.icnt svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.cms{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;display:grid;gap:6px}
+.cms .c{font-size:13px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.cms .c b{color:var(--gold)}
+.cms .c button{background:none;border:0;color:var(--muted);cursor:pointer;margin-left:auto;display:inline-flex;align-items:center}
+.vbadge{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#000;vertical-align:middle}
+.vbadge svg{width:10px;height:10px;fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.author-tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--brand-gold-line);background:var(--brand-gold-soft);color:var(--gold);font-size:10.5px;font-weight:600;font-family:var(--font-mono)}
+.author-tag.personal{border-color:var(--border);background:none;color:var(--text-muted)}
+[hidden]{display:none!important}
+@media(max-width:620px){.ibtn{min-height:36px;padding:0 11px}.tabs button{min-height:36px;padding:7px 12px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="community.css?v=1"><script src="packs.js?v=1"></script><link rel="stylesheet" href="cookie-notice.css?v=1">
+<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oled-theme.css?v=30">
+  <meta name="description" content="Темы лаунчера, конфиги мода и сборки от игроков Farm Client. Импорт в лаунчер в один клик.">
+  <link rel="canonical" href="https://r2d27829.github.io/Farm-Client/gallery.html">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Farm Client"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Галерея — темы, конфиги и сборки Farm Client"><meta property="og:description" content="Темы лаунчера, конфиги мода и сборки от игроков Farm Client. Импорт в лаунчер в один клик."><meta property="og:url" content="https://r2d27829.github.io/Farm-Client/gallery.html"><meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp">
+</head><body class="site-inner">
+  <script src="oled-shell.js?v=30"></script>
 <main class="wrap">
   <h1>Галерея</h1><p class="muted">Темы лаунчера, конфиги мода и сборки от игроков. «Открыть в лаунчере» сразу ставит выбранное.</p>
-  <div class="row" style="margin-top:14px"><div class="tabs" id="tabs"><button data-k="theme" class="on">🎨 Темы</button><button data-k="config">⚙️ Конфиги</button><button data-k="pack">📦 Сборки</button></div>
-    <input id="q" placeholder="Поиск…" style="flex:1;min-width:180px"><select id="sort"><option value="new">Новые</option><option value="top">🔥 Топ</option><option value="liked">❤ Любимые</option><option value="verified">✔ Проверенные</option></select></div>
+  <div class="gl-toolbar">
+    <div class="tabs" id="tabs">
+      <button data-k="theme" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0-1 19.95 1.8 1.8 0 0 0 2-1.8v-1.3a1.8 1.8 0 0 1 1.8-1.8H17a5 5 0 0 0 5-5A10 10 0 0 0 12 2z"/></svg>Темы</button>
+      <button data-k="config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Конфиги</button>
+      <button data-k="pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>Сборки</button>
+    </div>
+    <div class="gl-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Поиск по названию или автору…" aria-label="Поиск в галерее">
+    </div>
+    <select id="sort" aria-label="Сортировка">
+      <option value="new">Новые</option>
+      <option value="top">Топ</option>
+      <option value="liked">Любимые</option>
+      <option value="verified">Проверенные</option>
+    </select>
+  </div>
   <div class="grid" id="list"></div>
-  <div style="text-align:center;margin:16px 0"><button class="btn hidden" id="more">Показать ещё</button></div>
+  <div style="text-align:center;margin:18px 0"><button class="btn hidden" id="more">Показать ещё</button></div>
   <section class="card" id="upload">
     <h2>Опубликовать</h2>
     <div id="up-need" class="muted small">Чтобы публиковать, <a href="account.html" style="text-decoration:underline">войди в кабинет</a> кодом из лаунчера.</div>
@@ -29,30 +120,153 @@ FC.nav('gallery');
 const $ = (s) => document.querySelector(s);
 let kind = 'theme', off = 0;
 const KN = { theme: 'тема', config: 'конфиг', pack: 'сборка' };
+
+const SVG = {
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+  arr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-9C1.3 8.5 3.6 5 7 5c2 0 3.5 1.1 5 2.9C13.5 6.1 15 5 17 5c3.4 0 5.7 3.5 4.2 7-2.2 4.5-9.2 9-9.2 9z"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  pack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>',
+};
+
+// Curated accurate color palettes for known Farm Client themes + deterministic fallback for user themes
+const THEME_PALETTES = [
+  [/неон|neon/i,      { bg: '#030804', side: '#020503', panel: '#08140b', acc: '#4dff88', ink: '#000', glow: 'rgb(77 255 136 / 0.28)', sw: ['#030804', '#4dff88', '#14b86a'] }],
+  [/сакур|sakura/i,   { bg: '#0e070b', side: '#090407', panel: '#1a0e15', acc: '#f4a4c0', ink: '#14060c', glow: 'rgb(244 164 192 / 0.26)', sw: ['#0e070b', '#f4a4c0', '#c46b8e'] }],
+  [/незер|nether/i,   { bg: '#0e0503', side: '#080302', panel: '#1a0a06', acc: '#ff6a2b', ink: '#000', glow: 'rgb(255 106 43 / 0.28)', sw: ['#0e0503', '#ff6a2b', '#b8321c'] }],
+  [/энд|end\b/i,      { bg: '#09050f', side: '#06030a', panel: '#140c21', acc: '#b67cff', ink: '#000', glow: 'rgb(182 124 255 / 0.26)', sw: ['#09050f', '#b67cff', '#5c2d9e'] }],
+  [/редстоун|redst/i, { bg: '#0d0405', side: '#070203', panel: '#190a0c', acc: '#ff424e', ink: '#000', glow: 'rgb(255 66 78 / 0.26)', sw: ['#0d0405', '#ff424e', '#8f1a22'] }],
+  [/глубин|deep|океан|ocean/i, { bg: '#030b0d', side: '#020708', panel: '#08181d', acc: '#3ec7c9', ink: '#000', glow: 'rgb(62 199 201 / 0.26)', sw: ['#030b0d', '#3ec7c9', '#1c7880'] }],
+  [/лёд|лед|ice|frost/i, { bg: '#050a10', side: '#03060a', panel: '#0c1622', acc: '#8fd3ff', ink: '#000', glow: 'rgb(143 211 255 / 0.26)', sw: ['#050a10', '#8fd3ff', '#dbeeff'] }],
+  [/кофе|coffee|латте/i, { bg: '#0c0805', side: '#070503', panel: '#18110b', acc: '#c99768', ink: '#000', glow: 'rgb(201 151 104 / 0.24)', sw: ['#0c0805', '#c99768', '#6b492c'] }],
+  [/золот|gold|класс/i, { bg: '#080602', side: '#040301', panel: '#130f07', acc: '#e0b458', ink: '#000', glow: 'rgb(224 180 88 / 0.26)', sw: ['#080602', '#e0b458', '#8d6c2c'] }],
+  [/миним|minimal|моно/i, { bg: '#020203', side: '#000000', panel: '#0d0d10', acc: '#f2f4f8', ink: '#000', glow: 'rgb(255 255 255 / 0.14)', sw: ['#000000', '#3a3d45', '#f2f4f8'] }],
+  [/лес|forest|изумр|emerald/i, { bg: '#040a06', side: '#020604', panel: '#0b170f', acc: '#5ad185', ink: '#000', glow: 'rgb(90 209 133 / 0.24)', sw: ['#040a06', '#5ad185', '#2a7545'] }],
+  [/яблок|apple|slate/i, { bg: '#05080e', side: '#030509', panel: '#0d1420', acc: '#7caee0', ink: '#000', glow: 'rgb(124 174 224 / 0.24)', sw: ['#05080e', '#7caee0', '#3d638a'] }],
+  [/закат|sunset|янтар|amber/i, { bg: '#0e0704', side: '#080402', panel: '#1c1008', acc: '#ffa347', ink: '#000', glow: 'rgb(255 163 71 / 0.25)', sw: ['#0e0704', '#ffa347', '#c4532b'] }],
+];
+
+function paletteFor(title, desc) {
+  const hay = `${title || ''} ${desc || ''}`;
+  for (const [re, pal] of THEME_PALETTES) if (re.test(hay)) return pal;
+  let h = 0;
+  for (let i = 0; i < hay.length; i++) h = (h * 31 + hay.charCodeAt(i)) % 360;
+  return {
+    bg: `hsl(${h} 30% 4%)`,
+    side: `hsl(${h} 28% 2.5%)`,
+    panel: `hsl(${h} 24% 9%)`,
+    acc: `hsl(${h} 78% 66%)`,
+    ink: '#000',
+    glow: `hsla(${h}, 78%, 60%, 0.24)`,
+    sw: [`hsl(${h} 30% 6%)`, `hsl(${h} 78% 66%)`, `hsl(${(h + 28) % 360} 55% 45%)`],
+  };
+}
+
+function previewFor(x) {
+  if (x.kind === 'theme') {
+    const p = paletteFor(x.title, x.descr);
+    return `<div class="tprev" style="--tp-bg:${p.bg};--tp-side:${p.side};--tp-panel:${p.panel};--tp-acc:${p.acc};--tp-ink:${p.ink};--tp-glow:${p.glow}" aria-hidden="true">
+      <div class="tprev-side"><i class="act"></i><i></i><i></i><i></i></div>
+      <div class="tprev-main">
+        <div class="tprev-top"><span>FARM CLIENT</span><span class="tprev-dots"><b></b><b></b><b></b></span></div>
+        <div class="tprev-cards">
+          <div class="tprev-card"><u></u><u class="short"></u></div>
+          <div class="tprev-card"><u></u><u class="short"></u></div>
+        </div>
+        <div class="tprev-foot">
+          <span class="tprev-sw">${p.sw.map((c) => `<b style="background:${c}"></b>`).join('')}</span>
+          <span class="tprev-play">PLAY</span>
+        </div>
+      </div>
+    </div>`;
+  }
+  if (x.kind === 'config') {
+    const shortTitle = FC.esc((x.title || 'config').slice(0, 18));
+    return `<div class="cprev" aria-hidden="true">
+      <div class="cprev-row"><span>${shortTitle}.json</span><b>ACTIVE</b></div>
+      <div class="cprev-row"><span>HUD · Target / FPS</span><b>ON</b></div>
+      <div class="cprev-row"><span>Visuals · Restraint</span><b>SYNC</b></div>
+    </div>`;
+  }
+  if (x.cover) {
+    return `<div class="pprev"><img src="${FC.esc(x.cover)}" alt="" loading="lazy"></div>`;
+  }
+  return `<div class="pprev" aria-hidden="true">${SVG.pack}</div>`;
+}
+
 async function load(append) {
   if (!append) off = 0;
   let l = [];
-  try { const so = $('#sort').value; l = await FC.api('GET', `/api/uploads?kind=${kind}&sort=${so === 'verified' ? 'top' : so}${so === 'verified' ? '&verified=1' : ''}&q=${encodeURIComponent($('#q').value.trim())}&offset=${off}`, { auth: false }); }
-  catch (e) { $('#list').innerHTML = `<p class="muted">${FC.esc(e.message)}</p>`; return; }
-  const html = l.map((x) => `<div class="card item" style="margin:0"><span class="tag">${KN[x.kind]}</span> <span class="author-tag${x.official ? '' : ' personal'}">${x.official ? 'Официальный Farm Client' : 'Личный'}</span> <span class="muted small"><a href="u.html?id=${encodeURIComponent(x.uid || x.author || '')}" style="text-decoration:underline">${FC.esc(x.author || '')}</a>${x.verified ? ' <span class="vbadge" title="Проверенный автор">✓</span>' : ''} · ${FC.date(x.created)}</span>
-    <h3>${x.kind==='pack'?`<a href="pack.html?id=${encodeURIComponent(x.id)}">${FC.esc(x.title)}</a>`:FC.esc(x.title)}</h3><p>${FC.esc(x.descr || '')}</p>
-    <div class="row">${x.kind==='pack'?`<a class="btn sm" href="pack.html?id=${encodeURIComponent(x.id)}">Страница сборки</a>`:''}<a class="btn gold sm" href="farmclient://import?id=${encodeURIComponent(x.id)}">Открыть в лаунчере</a><a class="btn sm" href="${window.FC_API}/api/uploads/${encodeURIComponent(x.id)}/file">⬇ ${FC.size(x.size)}</a><span class="muted small">⬇ ${x.downloads}</span><button class="lk" data-like="${FC.esc(x.id)}">❤ <span>${x.likes || 0}</span></button><button class="lk" data-cm="${FC.esc(x.id)}">💬 ${x.comments || 0}</button></div><div class="cms hidden" id="cm-${FC.esc(x.id)}"></div></div>`).join('');
+  try {
+    const so = $('#sort').value;
+    l = await FC.api('GET', `/api/uploads?kind=${kind}&sort=${so === 'verified' ? 'top' : so}${so === 'verified' ? '&verified=1' : ''}&q=${encodeURIComponent($('#q').value.trim())}&offset=${off}`, { auth: false });
+  } catch (e) {
+    $('#list').innerHTML = `<p class="muted">${FC.esc(e.message)}</p>`;
+    return;
+  }
+  const html = l.map((x) => `<article class="card item">
+    ${previewFor(x)}
+    <div class="item-meta">
+      <span class="tag">${KN[x.kind]}</span>
+      <span class="author-tag${x.official ? '' : ' personal'}">${x.official ? 'Официальный' : 'Личный'}</span>
+      <span><a href="u.html?id=${encodeURIComponent(x.uid || x.author || '')}" style="text-decoration:underline">${FC.esc(x.author || '')}</a>${x.verified ? ` <span class="vbadge" title="Проверенный автор">${SVG.check}</span>` : ''} · ${FC.date(x.created)}</span>
+    </div>
+    <h3>${x.kind === 'pack' ? `<a href="pack.html?id=${encodeURIComponent(x.id)}">${FC.esc(x.title)}</a>` : FC.esc(x.title)}</h3>
+    <p>${FC.esc(x.descr || '')}</p>
+    <div class="item-foot">
+      ${x.kind === 'pack' ? `<a class="ibtn" style="justify-content:center;width:100%" href="pack.html?id=${encodeURIComponent(x.id)}">Страница сборки</a>` : ''}
+      <a class="item-launch" href="farmclient://import?id=${encodeURIComponent(x.id)}">Открыть в лаунчере</a>
+      <div class="item-bar">
+        <div class="item-bar-left">
+          <a class="ibtn" href="${window.FC_API}/api/uploads/${encodeURIComponent(x.id)}/file">${SVG.dl}${FC.size(x.size)}</a>
+          <span class="icnt" title="Скачивания">${SVG.arr}${x.downloads || 0}</span>
+        </div>
+        <div class="item-bar-right">
+          <button type="button" class="ibtn" data-like="${FC.esc(x.id)}" aria-label="Нравится">${SVG.heart}<span>${x.likes || 0}</span></button>
+          <button type="button" class="ibtn" data-cm="${FC.esc(x.id)}" aria-label="Комментарии">${SVG.msg}<span>${x.comments || 0}</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="cms hidden" id="cm-${FC.esc(x.id)}"></div>
+  </article>`).join('');
   $('#list').innerHTML = append ? $('#list').innerHTML + html : html || '<p class="muted">Пока пусто — опубликуй первым!</p>';
-  off += l.length; $('#more').classList.toggle('hidden', l.length < 30);
+  off += l.length;
+  $('#more').classList.toggle('hidden', l.length < 30);
 }
-document.querySelectorAll('#tabs button').forEach((b) => (b.onclick = () => { document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b)); kind = b.dataset.k; load(); }));
+
+document.querySelectorAll('#tabs button').forEach((b) => (b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  kind = b.dataset.k;
+  load();
+}));
 let qt; $('#q').oninput = () => { clearTimeout(qt); qt = setTimeout(() => load(), 300); };
-$('#sort').onchange = () => load(); $('#more').onclick = () => load(true);
-if (FC.token) { $('#up-need').classList.add('hidden'); $('#up-form').classList.remove('hidden'); FC.api('GET','/api/me').then(me=>{if(me.canPublishOfficial||['admin','developer'].includes(me.role)){$('#up-publisher-row').classList.remove('hidden');$('#up-publisher option[value=personal]').textContent='Личный — '+(me.name||me.id)}}).catch(()=>{}); }
+$('#sort').onchange = () => load();
+$('#more').onclick = () => load(true);
+if (FC.token) {
+  $('#up-need').classList.add('hidden');
+  $('#up-form').classList.remove('hidden');
+  FC.api('GET', '/api/me').then((me) => {
+    if (me.canPublishOfficial || ['admin', 'developer'].includes(me.role)) {
+      $('#up-publisher-row').classList.remove('hidden');
+      $('#up-publisher option[value=personal]').textContent = 'Личный — ' + (me.name || me.id);
+    }
+  }).catch(() => {});
+}
 $('#up-form').onsubmit = async (e) => {
-  e.preventDefault(); const f = $('#up-file').files[0]; if (!f) return;
+  e.preventDefault();
+  const f = $('#up-file').files[0]; if (!f) return;
   if (f.size > 10 * 1024 * 1024) return FC.toast('Файл больше 10 МБ', true);
   $('#up-go').disabled = true;
   try {
     const q = new URLSearchParams({ kind: $('#up-kind').value, title: $('#up-title').value, desc: $('#up-desc').value, filename: f.name, official: $('#up-publisher').value === 'official' ? '1' : '0' });
-    const cover=$('#pack-cover-file').files[0]; if(cover&&cover.size>2*1048576) throw new Error('Обложка больше 2 МБ');
+    const cover = $('#pack-cover-file').files[0]; if (cover && cover.size > 2 * 1048576) throw new Error('Обложка больше 2 МБ');
     const uploaded = await FC.api('POST', '/api/uploads?' + q, { raw: f });
-    if($('#up-kind').value==='pack'){ await FC.api('POST', `/api/uploads/${uploaded.id}/pack`, {body:{versions:$('#pack-versions').value.split(',').map(x=>x.trim()),loader:$('#pack-loader').value,mods:$('#pack-mods').value.split('\n')}}); if(cover)await FC.api('POST',`/api/uploads/${uploaded.id}/cover`,{raw:cover}); }
+    if ($('#up-kind').value === 'pack') {
+      await FC.api('POST', `/api/uploads/${uploaded.id}/pack`, { body: { versions: $('#pack-versions').value.split(',').map((x) => x.trim()), loader: $('#pack-loader').value, mods: $('#pack-mods').value.split('\n') } });
+      if (cover) await FC.api('POST', `/api/uploads/${uploaded.id}/cover`, { raw: cover });
+    }
     FC.toast('Опубликовано!'); $('#up-form').reset(); kind = $('#up-kind').value;
     document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x.dataset.k === kind)); load();
   } catch (err) { FC.toast(err.message, true); }
@@ -62,7 +276,7 @@ const cmLoad = async (id) => {
   const box = document.getElementById('cm-' + id); box.classList.remove('hidden'); box.innerHTML = '<span class="muted small">Загрузка…</span>';
   try {
     const r = await FC.api('GET', `/api/uploads/${encodeURIComponent(id)}/comments`, { auth: !!FC.token });
-    box.innerHTML = (r.comments.map((c) => `<div class="c"><b><a href="u.html?id=${encodeURIComponent(c.user_id)}">${FC.esc(c.name || 'игрок')}</a></b> ${FC.esc(c.text)} ${c.mine ? `<button data-del="${c.id}" data-up="${FC.esc(id)}" title="Удалить">✕</button>` : ''}</div>`).join('') || '<span class="muted small">Комментариев пока нет</span>')
+    box.innerHTML = (r.comments.map((c) => `<div class="c"><b><a href="u.html?id=${encodeURIComponent(c.user_id)}">${FC.esc(c.name || 'игрок')}</a></b> ${FC.esc(c.text)} ${c.mine ? `<button data-del="${c.id}" data-up="${FC.esc(id)}" title="Удалить">${SVG.x}</button>` : ''}</div>`).join('') || '<span class="muted small">Комментариев пока нет</span>')
       + (FC.token ? `<form class="row" data-cf="${FC.esc(id)}"><input name="t" maxlength="500" placeholder="Комментарий…" style="flex:1"><button class="btn sm">→</button></form>` : '<span class="muted small"><a href="account.html" style="text-decoration:underline">Войди</a>, чтобы комментировать</span>');
   } catch (e) { box.innerHTML = `<span class="muted small">${FC.esc(e.message)}</span>`; }
 };
@@ -76,8 +290,8 @@ $('#list').addEventListener('submit', async (e) => {
   const f = e.target.closest('[data-cf]'); if (!f) return; e.preventDefault(); const t = f.t.value.trim(); if (!t) return;
   try { await FC.api('POST', `/api/uploads/${encodeURIComponent(f.dataset.cf)}/comments`, { body: { text: t } }); cmLoad(f.dataset.cf); } catch (er) { FC.toast(er.message, true); }
 });
-$('#up-kind').onchange=()=>{$('#pack-fields').hidden=$('#up-kind').value!=='pack';};
-$('#up-file').onchange=async()=>{if($('#up-kind').value!=='pack'||!$('#up-file').files[0])return;try{const m=await FarmPacks.metadata($('#up-file').files[0]);$('#pack-versions').value=m.versions.join(', ');$('#pack-loader').value=m.loader;$('#pack-mods').value=m.mods.join('\n');$('#pack-extract').textContent='Данные прочитаны из манифеста. Проверь их перед публикацией.';}catch(e){$('#pack-extract').textContent=e.message;}};
+$('#up-kind').onchange = () => { $('#pack-fields').hidden = $('#up-kind').value !== 'pack'; };
+$('#up-file').onchange = async () => { if ($('#up-kind').value !== 'pack' || !$('#up-file').files[0]) return; try { const m = await FarmPacks.metadata($('#up-file').files[0]); $('#pack-versions').value = m.versions.join(', '); $('#pack-loader').value = m.loader; $('#pack-mods').value = m.mods.join('\n'); $('#pack-extract').textContent = 'Данные прочитаны из манифеста. Проверь их перед публикацией.'; } catch (e) { $('#pack-extract').textContent = e.message; } };
 load();
 </script><script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script></body></html>
+<script src="legal-links.js?v=26" defer></script></body></html>

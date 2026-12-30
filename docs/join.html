@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><title>Farm Client — зайти в мир</title>
+<html lang="ru"><head>
+  <meta name="theme-color" content="#000000"><meta charset="utf-8"><link rel="icon" href="img/logo.png"><title>Farm Client — зайти в мир</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0c0d;color:#eee;font:16px Segoe UI,Arial,sans-serif;text-align:center}
-.c{max-width:440px;padding:32px;border-radius:16px;background:#17171a;border:1px solid #2a2a2e}h1{font-size:22px;color:#e8b23a;margin:0 0 12px}
-a.b{display:inline-block;margin:10px 4px;padding:11px 20px;border-radius:10px;background:#e8b23a;color:#111;font-weight:700;text-decoration:none}a.g{background:#2a2a2e;color:#eee}
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000000;color:#eee;font:16px Segoe UI,Arial,sans-serif;text-align:center}
+.c{max-width:440px;padding:32px;border-radius:16px;background:#030305;border:1px solid #141418}h1{font-size:22px;color:#e8b23a;margin:0 0 12px}
+a.b{display:inline-block;margin:10px 4px;padding:11px 20px;border-radius:10px;background:#e8b23a;color:#111;font-weight:700;text-decoration:none}a.g{background:#141418;color:#eee}
 code{background:#000;padding:2px 6px;border-radius:5px}small{color:#999}</style><link rel="stylesheet" href="cookie-notice.css?v=1">
-<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head>
-<body class="site-inner site-join"><div class="c"><h1>Заходим в мир друга…</h1>
+<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2">  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="oled-theme.css?v=30">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body class="site-inner site-join">
+  <script src="oled-shell.js?v=30"></script><div class="c"><h1>Заходим в мир друга…</h1>
 <p id="t">Открываю Farm Client.</p>
 <a class="b" id="open" href="#">Открыть Farm Client</a>
-<a class="b g" id="dl" href="../../releases">Скачать Farm Client</a>
+<a class="b g" id="dl" href="https://github.com/R2D27829/Farm-Client/releases">Скачать Farm Client</a>
 <p><small>Нужен Radmin VPN в той же сети, что и у друга.<br>Адрес: <code id="addr">—</code></small></p></div>
 <script>
 var q=new URLSearchParams(location.search),ip=(q.get('ip')||'').replace(/[^\w.-]/g,''),port=(q.get('port')||'').replace(/\D/g,'');
@@ -20,4 +25,4 @@ else{var a=ip+(port?':'+port:''),link='farmclient://join?ip='+encodeURIComponent
 document.getElementById('addr').textContent=a;document.getElementById('open').href=link;location.href=link;
 setTimeout(function(){document.getElementById('t').textContent='Если лаунчер не открылся — установи Farm Client или нажми кнопку ниже.';},2500);}
 </script><script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script></body></html>
+<script src="legal-links.js?v=26" defer></script></body></html>

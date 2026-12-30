@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farm Client — Minecraft launcher, mods and friends</title>
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/gold.webp">
-<style>:root{--bg:#08080a;--bg2:#0d0d11;--card:#111115;--card2:#17171d;--line:rgba(242,181,68,.25);--line2:rgba(242,181,68,.36);--text:#f3f2ee;--muted:#8f8e98;--dim:#5f5e69;--gold:#f2b544;--gold2:#ffd98a;--amber:#ff9a3c;--green:#5fd47a;--red:#ff6b6b;--r:24px;--ease:cubic-bezier(.2,.7,.2,1)}
+<style>:root{--bg:#000000;--bg2:#000000;--card:#000000;--card2:#040406;--line:rgba(242,181,68,.25);--line2:rgba(242,181,68,.36);--text:#f3f2ee;--muted:#8f8e98;--dim:#5f5e69;--gold:#f2b544;--gold2:#ffd98a;--amber:#ff9a3c;--green:#5fd47a;--red:#ff6b6b;--r:24px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;color:inherit}
@@ -24,19 +24,19 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{fon
 /* навигация */
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px}
 .nav .in{max-width:1180px;margin:0 auto;height:62px;display:flex;align-items:center;gap:12px;padding:0 10px 0 18px;border-radius:20px;border:1px solid var(--line);transition:.35s var(--ease)}
-.nav.sc .in{background:rgba(14,14,18,.72);border-color:var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 60px -30px rgba(0,0,0,.9)}
+.nav.sc .in{background:rgba(0,0,0,.80);border-color:var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 60px -30px rgba(0,0,0,.9)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;font-size:16px;white-space:nowrap}.logo img{width:30px;height:30px}.logo b{color:var(--gold);font-weight:800}
 .nav .links{display:flex;gap:4px;margin:0 auto;font-size:14.5px;color:var(--muted)}
 .nav .links a{padding:8px 9px;border-radius:12px;transition:.2s}.nav .links a:hover{color:var(--text);background:rgba(255,255,255,.04)}.nav .links a.on{color:var(--text);background:rgba(255,255,255,.06)}
 .nav .right{display:flex;align-items:center;gap:8px}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;transition:.2s}.ib:hover{color:var(--text);border-color:var(--line2)}
 .burger{display:none}
-.mnav{position:fixed;inset:86px 16px auto;z-index:49;background:rgba(17,17,21,.97);border:1px solid var(--line);border-radius:20px;padding:10px;display:grid;gap:2px;transform:translateY(-10px) scale(.98);opacity:0;pointer-events:none;transition:.25s var(--ease);backdrop-filter:blur(18px)}
+.mnav{position:fixed;inset:86px 16px auto;z-index:49;background:rgba(0,0,0,.97);border:1px solid var(--line);border-radius:20px;padding:10px;display:grid;gap:2px;transform:translateY(-10px) scale(.98);opacity:0;pointer-events:none;transition:.25s var(--ease);backdrop-filter:blur(18px)}
 .mnav{max-height:calc(100dvh - 102px);overflow-y:auto}.mnav.open{opacity:1;transform:none;pointer-events:auto}.mnav a{padding:13px 16px;border-radius:12px;color:var(--muted);font-weight:600}.mnav a:hover{background:rgba(255,255,255,.05);color:var(--text)}
 /* кнопки */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15.5px;border:1px solid var(--line2);background:rgba(255,255,255,.03);cursor:pointer;transition:.25s var(--ease);white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.07);transform:translateY(-1px)}
-.btn.g{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#e9962f);color:#1b1305;border:0;box-shadow:0 10px 40px -8px rgba(242,181,68,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.g{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#e9962f);color:#080602;border:0;box-shadow:0 10px 40px -8px rgba(242,181,68,.55),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.g:hover{box-shadow:0 16px 50px -6px rgba(242,181,68,.75),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-2px)}
 .btn.sm{height:40px;padding:0 18px;font-size:14px}
 .btn svg{width:18px;height:18px}
@@ -53,7 +53,7 @@ h1{font-size:clamp(42px,7.2vw,84px);line-height:1.02;font-weight:800;letter-spac
 .screen{position:relative;border-radius:22px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));box-shadow:0 60px 140px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.05);transform-origin:50% 0;transform:rotateX(var(--tilt,16deg)) scale(var(--sc,.94));transition:transform .1s linear;will-change:transform}
 .screen img{width:100%;height:auto;border-radius:14px;aspect-ratio:1100/653;object-fit:cover;background:#111}
 .stage::before{content:'';position:absolute;left:10%;right:10%;top:12%;bottom:-6%;background:radial-gradient(closest-side,rgba(242,181,68,.35),transparent);filter:blur(60px);z-index:-1}
-.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(20,20,25,.82);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13.5px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);animation:float 6s ease-in-out infinite;white-space:nowrap;text-align:left}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.86);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13.5px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);animation:float 6s ease-in-out infinite;white-space:nowrap;text-align:left}
 .chip small{display:block;color:var(--muted);font-weight:500;font-size:12px}.chip .e{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(242,181,68,.14);font-size:17px}
 .chip.c1{left:-46px;top:18%}.chip.c2{right:-40px;top:38%;animation-delay:-2s}.chip.c3{left:6%;bottom:-24px;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-10px)}}
@@ -81,7 +81,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 .terms-list{list-style:none;display:grid;gap:12px;margin-top:20px}.terms-list li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}.terms-list li::before{content:"✓";color:var(--gold);font-weight:800;flex:none}.terms-actions{display:flex;margin-top:auto;padding-top:24px}.terms-actions .btn{gap:12px}
 .tagl{display:inline-flex;gap:6px;margin-bottom:14px;font-size:12px;font-weight:700;color:var(--gold2);background:rgba(242,181,68,.10);border:1px solid rgba(242,181,68,.18);padding:3px 10px;border-radius:999px;align-self:flex-start}
 /* визуалы */
-.v-launch{margin:24px 0 0;flex:none;position:relative;min-height:0;overflow:hidden;border:1px solid var(--line2);border-radius:12px;background:#0c0c0d}
+.v-launch{margin:24px 0 0;flex:none;position:relative;min-height:0;overflow:hidden;border:1px solid var(--line2);border-radius:12px;background:#000000}
 .v-launch img{display:block;position:static;width:100%;height:auto;max-width:100%;object-fit:contain;image-rendering:auto}
 .v-launch::after{display:none}
 .mini{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;width:100%}
@@ -94,7 +94,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 .chat{display:flex;flex-direction:column;gap:8px;width:100%}
 .bub{max-width:82%;padding:9px 13px;border-radius:16px;font-size:13.5px;background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
 .bub.me{align-self:flex-end;background:linear-gradient(135deg,rgba(242,181,68,.22),rgba(242,181,68,.10));border-color:rgba(242,181,68,.25);border-radius:16px;border-bottom-right-radius:6px}
-.voice{display:flex;align-items:center;gap:8px}.voice .pl{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1b1305;display:grid;place-items:center;font-size:10px}
+.voice{display:flex;align-items:center;gap:8px}.voice .pl{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#080602;display:grid;place-items:center;font-size:10px}
 .wave{display:flex;align-items:center;gap:2px;height:20px}.wave i{width:3px;border-radius:2px;background:var(--gold2);opacity:.8;animation:wv 1.2s ease-in-out infinite}
 @keyframes wv{50%{transform:scaleY(.4)}}
 .inv{display:flex;align-items:center;gap:10px}.inv .go{margin-left:auto;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--green);color:#06210e}
@@ -103,7 +103,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 .bar .t{height:10px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.6s var(--ease) .2s}
 .in .bar .t i{width:var(--w)}
 .bar.v .t i{background:#3b3a44}.bar.f .t i{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 20px rgba(242,181,68,.6)}
-.pf{display:flex;gap:6px}.pf em{flex:1;text-align:center;font-style:normal;font-size:12px;padding:7px 0;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}.pf em.on{color:#1b1305;background:var(--gold);border-color:transparent;font-weight:700}
+.pf{display:flex;gap:6px}.pf em{flex:1;text-align:center;font-style:normal;font-size:12px;padding:7px 0;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}.pf em.on{color:#080602;background:var(--gold);border-color:transparent;font-weight:700}
 .mods{display:grid;gap:8px;width:100%}.mod{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 11px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .mod .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.05)}.mod small{color:var(--dim);font-size:11.5px;display:block;line-height:1.2}
 .tg{margin-left:auto;width:34px;height:20px;border-radius:99px;background:var(--gold);position:relative}.tg::after{content:'';position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
@@ -111,14 +111,14 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 .game{width:100%;height:100%;min-height:200px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(180deg,#5a8fd6 0%,#9cc3ef 55%,#9cc3ef 62%,transparent 62%),repeating-linear-gradient(90deg,#5d9c3a 0 16px,#68a842 16px 32px) 0 62%/100% 12px no-repeat,linear-gradient(#7a5233,#5f3f27) 0 calc(62% + 12px)/100% 100% no-repeat;border:1px solid var(--line2)}
 .game .sun{position:absolute;right:18%;top:12%;width:34px;height:34px;background:#fff6c9;box-shadow:0 0 40px #fff6c9}
 .hud{position:absolute;left:12px;top:12px;display:grid;gap:4px;font:700 12px/1.2 "JetBrains Mono",Consolas,monospace}.hud span{background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;color:#fff}.hud span b{color:var(--gold2)}
-.keys{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,26px);gap:4px}.keys i{height:26px;border-radius:6px;background:rgba(0,0,0,.45);display:grid;place-items:center;font:700 11px Consolas,monospace;font-style:normal;color:#fff}.keys i.on{background:rgba(242,181,68,.85);color:#1b1305}.keys .sp{grid-column:span 3}
+.keys{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,26px);gap:4px}.keys i{height:26px;border-radius:6px;background:rgba(0,0,0,.45);display:grid;place-items:center;font:700 11px Consolas,monospace;font-style:normal;color:#fff}.keys i.on{background:rgba(242,181,68,.85);color:#080602}.keys .sp{grid-column:span 3}
 .hat{position:absolute;left:40%;bottom:38%;width:60px;height:22px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#47e0a0,#5aa9ff,#c45cff);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.92;filter:drop-shadow(0 0 10px rgba(255,195,113,.6))}
 .steve{position:absolute;left:calc(40% + 16px);bottom:calc(38% - 46px);width:28px;height:46px;background:linear-gradient(#c58d62 0 28%,#2fa3a8 28% 62%,#3b3f9c 62%);border-radius:3px}
-.phone{width:230px;margin:0 auto -34px;border-radius:34px;border:1px solid var(--line2);background:#0c0c10;padding:14px;box-shadow:0 30px 80px -30px #000}
+.phone{width:230px;margin:0 auto -34px;border-radius:34px;border:1px solid var(--line2);background:#000000;padding:14px;box-shadow:0 30px 80px -30px #000}
 .phone .nt{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);margin-bottom:8px;font-size:12px;text-align:left}.phone .nt b{display:block;font-size:12.5px}.phone .nt small{color:var(--muted);line-height:1.3;display:block}
-.phone .nt .ai{width:28px;height:28px;border-radius:8px;flex:none;background:url(img/logo.png) center/22px no-repeat,#1c1a14}
+.phone .nt .ai{width:28px;height:28px;border-radius:8px;flex:none;background:url(img/logo.png) center/22px no-repeat,#060503}
 .phone .tm{text-align:center;font-weight:800;font-size:34px;letter-spacing:-1px;margin:4px 0 10px}
-.phone .pc{margin-top:6px;text-align:center;font-size:12.5px;font-weight:800;padding:10px;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1305}
+.phone .pc{margin-top:6px;text-align:center;font-size:12.5px;font-weight:800;padding:10px;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080602}
 .v-android{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:end;margin-top:4px;flex:1}
 .v-android ul{list-style:none;display:grid;gap:10px;padding-bottom:6px}.v-android li{display:flex;gap:10px;color:var(--muted);font-size:14px}.v-android li::before{content:'✓';color:var(--gold);font-weight:800}
 /* сетка мелких */
@@ -129,7 +129,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 /* стили */
 .seg{display:inline-flex;position:relative;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:0 auto 34px;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}
 .seg button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:color .25s}
-.seg button.on{color:#1b1305}.seg .ind{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:.35s var(--ease);box-shadow:0 6px 24px -6px rgba(242,181,68,.6)}
+.seg button.on{color:#080602}.seg .ind{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:.35s var(--ease);box-shadow:0 6px 24px -6px rgba(242,181,68,.6)}
 .themes{text-align:center}
 .tframe{max-width:1000px;margin:0 auto;border-radius:22px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:0 50px 120px -40px #000;position:relative}
 .tframe img{border-radius:14px;width:100%;height:auto;aspect-ratio:1100/653;object-fit:cover;transition:opacity .35s,transform .6s var(--ease);background:#111}
@@ -147,7 +147,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 @media(max-width:980px){.pricing-status{grid-column:1/-1}}
 .plan{position:relative;padding:32px 28px;border-radius:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .plan.best{background:linear-gradient(180deg,rgba(242,181,68,.10),var(--card) 40%);border-color:rgba(242,181,68,.45);box-shadow:0 40px 100px -50px rgba(242,181,68,.6)}
-.plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1305;white-space:nowrap}
+.plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080602;white-space:nowrap}
 .plan h3{font-size:18px;color:var(--muted);font-weight:600}.plan .pr{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:14px 0 6px}.plan .pr small{font-size:18px;color:var(--muted);font-weight:600;letter-spacing:0}
 .plan .ds{color:var(--dim);font-size:13.5px;min-height:40px}
 .plan ul{list-style:none;display:grid;gap:11px;margin:24px 0 30px;font-size:14.5px}.plan li{display:flex;gap:10px}.plan li::before{content:'';flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(242,181,68,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2b544' stroke-width='3'%3E%3Cpath d='M5 12l5 5L19 8'/%3E%3C/svg%3E") center/11px no-repeat}
@@ -163,7 +163,7 @@ h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spac
 /* шаги */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
 .step{padding:30px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);position:relative}
-.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#1b1305;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 30px -10px rgba(242,181,68,.7);margin-bottom:18px}
+.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#080602;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 30px -10px rgba(242,181,68,.7);margin-bottom:18px}
 .step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px}
 .step:not(:last-child)::after{content:'';position:absolute;right:-17px;top:51px;width:18px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
 /* FAQ */
@@ -199,17 +199,17 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:56px 0 40px;col
 .bento .card,.feature-card,.price,.news-card{border-color:var(--line)}
 /* Themes show actual UI states, not unrelated app sections. */
 .style-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left;margin:0 0 24px}
-.style-picker button{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #303039;border-radius:16px;background:#111115;cursor:pointer;min-height:84px;text-align:left;transition:border-color .18s,background .18s}
-.style-picker button.on{border-color:var(--gold);background:#211b11}
+.style-picker button{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #303039;border-radius:16px;background:#000000;cursor:pointer;min-height:84px;text-align:left;transition:border-color .18s,background .18s}
+.style-picker button.on{border-color:var(--gold);background:#0a0803}
 .style-picker button:focus-visible{outline:3px solid #ffd98a;outline-offset:4px}
 .style-picker button>span:last-child{min-width:0;font-weight:700;font-size:16px;line-height:1.3}
 .style-picker small{display:block;margin-top:6px;color:#b3b1bb;font-size:13px;font-weight:400}
 .style-colors{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--s1),var(--s2) 52%,var(--s3));border:1px solid #ffffff24}
-.style-preview{border:1px solid #34313a;border-radius:22px;overflow:hidden;background:#111115;box-shadow:0 24px 80px #0005;text-align:left}
-.style-preview-bar{display:flex;align-items:center;gap:16px;padding:17px 22px;background:#17171c;border-bottom:1px solid #2b2b33}
+.style-preview{border:1px solid #34313a;border-radius:22px;overflow:hidden;background:#000000;box-shadow:0 24px 80px #0005;text-align:left}
+.style-preview-bar{display:flex;align-items:center;gap:16px;padding:17px 22px;background:#040406;border-bottom:1px solid #2b2b33}
 .style-preview-bar>b{font-size:14px}.style-preview-bar>span:last-child{margin-left:auto;color:#b7b4bf;font-size:13px}
 .style-window-dots{display:flex;gap:5px}.style-window-dots i{width:7px;height:7px;background:#62616c;border-radius:50%}
-.style-preview .tframe{border:0;border-radius:0;box-shadow:none;background:#08080a;aspect-ratio:8/5}
+.style-preview .tframe{border:0;border-radius:0;box-shadow:none;background:#000000;aspect-ratio:8/5}
 .style-preview .tframe img{width:100%;height:100%;object-fit:contain;transition:opacity .24s}.style-preview .tframe img.fade{opacity:.45}
 .style-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px;border-top:1px solid #292932}
 .style-preview-footer .tcap{margin:0;font-size:15px;color:#c4c0cb;min-height:0}.style-gallery{font-size:14px;color:var(--gold2);white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:10px}
@@ -222,16 +222,14 @@ html{overflow-x:clip}
 </style><link rel="stylesheet" href="cookie-notice.css?v=1">
 <link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="downloads.css?v=1380"><link rel="canonical" href="https://r2d27829.github.io/Farm-Client/en.html"><meta property="og:url" content="https://r2d27829.github.io/Farm-Client/en.html">
 <meta name="description" content="Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses."><meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="Farm Client — Minecraft launcher, mods and friends"><meta property="og:description" content="Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses."><meta property="og:type" content="website"><meta property="og:site_name" content="Farm Client"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Farm Client — Minecraft launcher, mods and friends"><meta name="twitter:description" content="Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses."><meta name="twitter:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><link rel="alternate" hreflang="ru" href="https://r2d27829.github.io/Farm-Client/"><link rel="alternate" hreflang="en" href="https://r2d27829.github.io/Farm-Client/en.html"><link rel="alternate" hreflang="x-default" href="https://r2d27829.github.io/Farm-Client/">
+<meta property="og:title" content="Farm Client — Minecraft launcher, mods and friends"><meta property="og:description" content="Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses."><meta property="og:type" content="website"><meta property="og:site_name" content="Farm Client"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Farm Client — Minecraft launcher, mods and friends"><meta name="twitter:description" content="Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses."><meta name="twitter:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><link rel="alternate" hreflang="ru" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="x-default" href="index.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://r2d27829.github.io/Farm-Client/en.html#webpage","url":"https://r2d27829.github.io/Farm-Client/en.html","name":"Farm Client — Minecraft launcher, mods and friends","description":"Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses.","inLanguage":"en","isPartOf":{"@id":"https://r2d27829.github.io/Farm-Client/#website"}},{"@type":"WebSite","@id":"https://r2d27829.github.io/Farm-Client/#website","url":"https://r2d27829.github.io/Farm-Client/","name":"Farm Client","inLanguage":["ru","en"],"publisher":{"@id":"https://r2d27829.github.io/Farm-Client/#project"}},{"@type":"Organization","@id":"https://r2d27829.github.io/Farm-Client/#project","name":"Farm Client","url":"https://r2d27829.github.io/Farm-Client/","logo":"https://r2d27829.github.io/Farm-Client/img/logo.png","sameAs":["https://github.com/R2D27829/Farm-Client","https://funpay.com/users/21841334/"]},{"@type":"SoftwareApplication","@id":"https://r2d27829.github.io/Farm-Client/#launcher","name":"Farm Client","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, macOS, Android","url":"https://r2d27829.github.io/Farm-Client/","downloadUrl":"https://r2d27829.github.io/Farm-Client/versions.html","description":"Farm Client is a Minecraft launcher and Fabric mod with modpacks, friends, clans, messenger, emotes and cosmetics. Download the launcher and explore mod licenses.","publisher":{"@id":"https://r2d27829.github.io/Farm-Client/#project"}}]}</script>
-<link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head>
+<link rel="stylesheet" href="site-theme.css?v=1380-design2">  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="oled-theme.css?v=30">
+</head>
 <body>
+  <script src="oled-shell.js?v=30"></script>
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="dots"></div></div>
-<header class="nav" id="nav"><div class="in">
-  <a class="logo" href="#top"><img src="img/logo.png" alt="" width="30" height="30">FARM <b>CLIENT</b></a>
-  <nav class="links" id="links"><a href="#features">Features</a><a href="#themes">Styles</a><a href="#pricing">Pricing</a><a href="#news">News</a><a href="#faq">FAQ</a><a href="u.html">Players</a><a href="clans.html">Clans</a><a href="gallery.html">Gallery</a></nav>
-  <div class="right"><a class="ib hide-m" href="index.html" title="Русский">RU</a><a class="btn sm hide-m" href="account.html">Account</a><a class="btn sm g" href="#download">Download</a><button class="ib burger" id="burger" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</div></header>
 <div class="mnav" id="mnav"><a href="#features">Features</a><a href="#themes">Styles</a><a href="#pricing">Pricing</a><a href="#news">News</a><a href="#faq">FAQ</a><a href="u.html">Players</a><a href="clans.html">Clans</a><a href="gallery.html">Gallery</a><a href="chat.html">Messenger</a><a href="account.html">Account</a><a href="index.html">Русский</a></div>
 
 <main id="top">
@@ -281,10 +279,10 @@ html{overflow-x:clip}
 <section id="themes" class="wrap themes">
   <div class="head rv"><span class="eyebrow">Styles</span><h2>Play <span class="gt">your way</span></h2><p>Four moods. One Farm Client.<br>Switch themes and see the entire interface change.</p></div>
   <div class="style-picker rv" id="seg" role="tablist" aria-label="Launcher themes"><span id="ind" hidden></span>
-    <button data-i="0" class="on" role="tab" aria-selected="true"><span class="style-colors" style="--s1:#0c0c0e;--s2:#302718;--s3:#f2b544"></span><span>Classic<small>Signature gold</small></span></button>
-    <button data-i="1" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#101113;--s2:#343539;--s3:#e6e6e6"></span><span>Minimal<small>Quiet monochrome</small></span></button>
+    <button data-i="0" class="on" role="tab" aria-selected="true"><span class="style-colors" style="--s1:#0c0c0e;--s2:#0d0a04;--s3:#f2b544"></span><span>Classic<small>Signature gold</small></span></button>
+    <button data-i="1" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#000000;--s2:#141418;--s3:#e6e6e6"></span><span>Minimal<small>Quiet monochrome</small></span></button>
     <button data-i="2" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#0b1d35;--s2:#215f98;--s3:#62a9d5"></span><span>Apple-inspired<small>Cool iOS glass</small></span></button>
-    <button data-i="3" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#101419;--s2:#233a50;--s3:#69aafa"></span><span>Ocean<small>Deep blue</small></span></button>
+    <button data-i="3" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#030406;--s2:#233a50;--s3:#69aafa"></span><span>Ocean<small>Deep blue</small></span></button>
   </div>
   <div class="style-preview rv"><div class="style-preview-bar"><span class="style-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="theme-preview-name">Classic</b><span>Theme preview</span></div>
     <div class="tframe"><img id="timg" src="img/style-gold.webp" alt="Farm Client classic theme preview" loading="eager" width="1280" height="800"></div>
@@ -307,7 +305,7 @@ html{overflow-x:clip}
   <p class="pnote rv">Purchase and code delivery take place on <a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">FunPay</a>. Choose the correct term and PC-binding option. The final price depends on your payment method and FunPay fees.</p>
 </section>
 
-<section class="wrap" style="padding-top:32px;padding-bottom:32px"><div style="padding:28px;border:1px solid #6c5324;border-radius:24px;background:linear-gradient(120deg,#211a0d,#101014)"><span class="eyebrow">FARM COINS / COMING SOON</span><h2 style="margin:12px 0">1500 Farm Coins for ₽100</h2><p style="color:var(--muted);margin-bottom:20px">Coins for SHOP are separate from the mod license. Payments are not available yet.</p><a class="btn" href="farm-coins.html">View package (RU) →</a></div></section>
+<section class="wrap" style="padding-top:32px;padding-bottom:32px"><div style="padding:28px;border:1px solid #6c5324;border-radius:24px;background:linear-gradient(120deg,#0a0803,#000000)"><span class="eyebrow">FARM COINS / COMING SOON</span><h2 style="margin:12px 0">1500 Farm Coins for ₽100</h2><p style="color:var(--muted);margin-bottom:20px">Coins for SHOP are separate from the mod license. Payments are not available yet.</p><a class="btn" href="farm-coins.html">View package (RU) →</a></div></section>
 <section id="news" class="wrap">
   <div class="head rv"><span class="eyebrow">News</span><h2>What’s <span class="gt">new</span></h2><p>The same news is shown on the launcher home screen.</p></div>
   <div class="news" id="news-list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -337,23 +335,15 @@ html{overflow-x:clip}
 <div class="wrap"><div class="final rv"><img src="img/logo.png" alt="" width="64" height="64"><h2>Ready to <span class="gt">play?</span></h2><p>Download Farm Client — all features free for the first 3 days. The launcher UI is in Russian for now; English is coming.</p><div class="cta"><a class="btn g" href="#download">Download</a><a class="btn" href="account.html">Open account</a></div></div></div>
 </main>
 
-<footer><div class="wrap"><div class="fgrid">
-  <div class="about"><a class="logo" href="#top"><img src="img/logo.png" alt="" width="30" height="30">FARM <b>CLIENT</b></a><p>Minecraft launcher and Fabric mod: mods, modpacks, clans, messenger and an Android app.</p></div>
-  <div><h5>Product</h5><a href="farm-coins.html">Farm Coins · coming soon</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://github.com/R2D27829/Farm-Client/releases">All releases</a><a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">Buy a key</a></div>
-  <div><h5>Community</h5><a href="u.html">Players</a><a href="clans.html">Clans</a><a href="gallery.html">Gallery</a><a href="chat.html">Messenger</a><a href="join.html">Game invite</a></div>
-  <div><h5>Help</h5><a href="faq.html">Knowledge base</a><a href="account.html">Account</a><a href="https://github.com/R2D27829/Farm-Client">GitHub</a><a href="index.html">Русский</a></div>
-</div><div class="fbot"><span>© 2026 Farm Client</span><span>Not affiliated with Mojang or Microsoft</span></div></div></footer>
-
 <script>const L={loc:"en",ver:v=>"Version {v} — emotes, cosmetics & SHOP".replace('{v}',v),dl:o=>"Download for {o}".replace('{o}',o),info:(k,s,d)=>"Free · {k} · {s} MB · {d}".replace('{k}',k).replace('{s}',s).replace('{d}',d),other:"Other systems:",news:"News",more:"Read more",os:{"win": "Windows", "linux": "Linux", "android": "Android"},kind:{"win": ".exe installer", "linux": ".AppImage", "android": ".apk for phones"},themes:[["style-gold", "Classic", "Farm Client gold, dark panels and soft light."], ["style-minimal", "Minimal", "Quiet monochrome, clean lines and nothing extra."], ["style-apple", "Apple-inspired", "Early-iOS blues, cool glass and subtle highlights."], ["style-ocean", "Ocean", "Deep blue backgrounds and gentle sky-blue accents."]]}
 const R='R2D27829/Farm-Client',API='https://farmclient-api.farmclient.workers.dev',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const rf=new URLSearchParams(location.search).get('ref');if(rf)localStorage.setItem('fc_ref',rf)}catch(e){}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // навигация: фон при прокрутке, активный раздел, мобильное меню
-const nav=$('#nav'),mnav=$('#mnav');
-const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);tilt()};addEventListener('scroll',onScroll,{passive:true});
-$('#burger').onclick=()=>mnav.classList.toggle('open');mnav.onclick=e=>{if(e.target.closest('a'))mnav.classList.remove('open')};
-document.addEventListener('click',e=>{if(!e.target.closest('#mnav,#burger'))mnav.classList.remove('open')});
+const nav=$('#nav'),mnav=$('#mnav'),burger=$('#burger');
+const onScroll=()=>{if(nav)nav.classList.toggle('sc',scrollY>20);tilt()};addEventListener('scroll',onScroll,{passive:true});
+if(burger&&mnav){burger.onclick=()=>mnav.classList.toggle('open');mnav.onclick=e=>{if(e.target.closest('a'))mnav.classList.remove('open')};document.addEventListener('click',e=>{if(!e.target.closest('#mnav,#burger'))mnav.classList.remove('open')});}
 const secs=['features','themes','pricing','news','faq'].map(id=>document.getElementById(id));
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&sio.observe(s));
 // наклон скриншота в hero выпрямляется при прокрутке
@@ -406,4 +396,4 @@ seg.onkeydown=e=>{let i=ti;if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLef
 tset(0);TH.forEach(t=>{new Image().src='img/'+t[0]+'.webp'});
 </script>
 <script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script><script src="downloads.js?v=1380" defer></script><script src="site-analytics.js?v=2-design1" defer></script></body></html>
+<script src="legal-links.js?v=26" defer></script><script src="downloads.js?v=1380" defer></script><script src="site-analytics.js?v=26" defer></script></body></html>

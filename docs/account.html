@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кабинет — Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#08080a">
+<title>Кабинет — Farm Client</title><link rel="stylesheet" href="fc.css?v=6"><meta name="theme-color" content="#000000">
 <script src="fc.js?v=1380-design1"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<style>#email-account-status,#email-verify-note{overflow-wrap:anywhere}#chat-identity .btn,#links .btn{min-height:44px;box-sizing:border-box}.vbadge{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:#e8b04a;color:#1a1407;font-size:.7em;font-weight:900;vertical-align:middle}.email-form{display:grid;gap:8px;max-width:440px}.email-form input{width:100%;min-width:0;box-sizing:border-box}.email-form label:not(:first-child){margin-top:4px}.email-form button{min-height:44px}.email-entry{margin-top:24px}.email-form p{margin:0 0 4px}@media(max-width:500px){#email-login-tab,#email-register-tab{flex:1}}.social-visibility{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}.social-visibility input{width:18px;height:18px;accent-color:var(--gold);flex:none}.link-row>div{min-width:0}.link-row .small{overflow-wrap:anywhere}</style><link rel="stylesheet" href="cookie-notice.css?v=1">
-<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head><body class="site-inner">
+<style>#email-account-status,#email-verify-note{overflow-wrap:anywhere}#chat-identity .btn,#links .btn{min-height:44px;box-sizing:border-box}.vbadge{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:#e8b04a;color:#080602;font-size:.7em;font-weight:900;vertical-align:middle}.email-form{display:grid;gap:8px;max-width:440px}.email-form input{width:100%;min-width:0;box-sizing:border-box}.email-form label:not(:first-child){margin-top:4px}.email-form button{min-height:44px}.email-entry{margin-top:24px}.email-form p{margin:0 0 4px}@media(max-width:500px){#email-login-tab,#email-register-tab{flex:1}}.social-visibility{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}.social-visibility input{width:18px;height:18px;accent-color:var(--gold);flex:none}.link-row>div{min-width:0}.link-row .small{overflow-wrap:anywhere}</style><link rel="stylesheet" href="cookie-notice.css?v=1">
+<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2">  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="oled-theme.css?v=30">
+  <meta name="robots" content="noindex,nofollow">
+</head><body class="site-inner">
+  <script src="oled-shell.js?v=30"></script>
 <main class="wrap" style="max-width:820px">
   <h1>Кабинет</h1>
   <!-- вход -->
@@ -29,7 +33,7 @@
       <p id="email-auth-error" class="err small hidden" role="alert" style="margin-top:12px"></p>
     </div>
     <div class="muted small" style="margin:24px 0 12px;border-top:1px solid var(--line);padding-top:20px">Или продолжить через соцсеть</div>
-    <div class="row" id="social-login" style="gap:12px;flex-wrap:wrap" aria-label="Войти через соцсеть"><button class="btn gold" data-login="google">Google</button><button class="btn gold" data-login="discord">Discord</button><button class="btn" data-login="telegram">Telegram</button><button class="btn" data-login="vk">VK</button></div>
+    <div class="row" id="social-login" style="gap:12px;flex-wrap:wrap" aria-label="Войти через соцсеть"><button class="btn gold" data-login="google">Google</button><button class="btn gold" data-login="discord">Discord</button><button class="btn" data-login="telegram">Telegram</button></div>
     <p class="muted small" id="providers-note" role="status" style="margin-top:12px">Проверяем доступные способы входа…</p>
     <button class="btn sm" type="button" id="providers-retry" style="margin-top:12px">Проверить способы входа ещё раз</button>
     <div id="tg-login-box" style="margin-top:12px"></div>
@@ -83,10 +87,10 @@
   </section>
 </main>
 <script src="email.js?v=3"></script>
-<script src="app-auth.js?v=2"></script>
+<script src="app-auth.js?v=29"></script>
 <script>FC.nav('account');
 const $ = (s) => document.querySelector(s);
-const P = { google: ['Google', '#4285F4'], discord: ['Discord', '#5865F2'], telegram: ['Telegram', '#229ED9'], vk: ['VK', '#0077FF'] };
+const P = { google: ['Google', '#4285F4'], discord: ['Discord', '#5865F2'], telegram: ['Telegram', '#229ED9'] };
 // виджет Telegram (Login Widget) — бот должен знать домен сайта (/setdomain у @BotFather)
 function tgWidget(box, r) {
     box.innerHTML = '';
@@ -125,7 +129,7 @@ async function start(provider, mode, box) {
     }
 }
 // Buttons stay visible even if the provider probe times out; server start endpoints remain authoritative.
-let PROV = { google: false, discord: false, telegram: false, vk: false };
+let PROV = { google: false, discord: false, telegram: false };
 function authTimeout(promise) {
     let timer;
     const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Сервис входа не ответил. Проверь интернет и повтори попытку.')), 12000); });
@@ -478,4 +482,4 @@ try {
 }
 catch (_a) { }
 </script><script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script></body></html>
+<script src="legal-links.js?v=26" defer></script></body></html>

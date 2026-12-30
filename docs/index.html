@@ -1,196 +1,463 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Farm Client — лаунчер Minecraft, моды и игра с друзьями</title>
-<meta name="theme-color" content="#08080a">
-<link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/gold.webp">
-<link rel="stylesheet" href="homepage-review.css?v=1"><link rel="stylesheet" href="cookie-notice.css?v=1">
-<link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="downloads.css?v=1380"><link rel="canonical" href="https://r2d27829.github.io/Farm-Client/"><meta property="og:url" content="https://r2d27829.github.io/Farm-Client/">
-<meta name="description" content="Farm Client — лаунчер Minecraft и Fabric-мод. Моды и сборки, друзья, кланы, мессенджер, эмоции и косметика. Скачать лаунчер и выбрать лицензию на мод."><meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="Farm Client — лаунчер Minecraft, моды и игра с друзьями"><meta property="og:description" content="Farm Client — лаунчер Minecraft и Fabric-мод. Моды и сборки, друзья, кланы, мессенджер, эмоции и косметика. Скачать лаунчер и выбрать лицензию на мод."><meta property="og:type" content="website"><meta property="og:site_name" content="Farm Client"><meta property="og:locale" content="ru_RU"><meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Farm Client — лаунчер Minecraft, моды и игра с друзьями"><meta name="twitter:description" content="Farm Client — лаунчер Minecraft и Fabric-мод. Моды и сборки, друзья, кланы, мессенджер, эмоции и косметика. Скачать лаунчер и выбрать лицензию на мод."><meta name="twitter:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp"><link rel="alternate" hreflang="ru" href="https://r2d27829.github.io/Farm-Client/"><link rel="alternate" hreflang="en" href="https://r2d27829.github.io/Farm-Client/en.html"><link rel="alternate" hreflang="x-default" href="https://r2d27829.github.io/Farm-Client/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://r2d27829.github.io/Farm-Client/#webpage","url":"https://r2d27829.github.io/Farm-Client/","name":"Farm Client — лаунчер Minecraft, моды и игра с друзьями","description":"Farm Client — лаунчер Minecraft и Fabric-мод. Моды и сборки, друзья, кланы, мессенджер, эмоции и косметика. Скачать лаунчер и выбрать лицензию на мод.","inLanguage":"ru","isPartOf":{"@id":"https://r2d27829.github.io/Farm-Client/#website"}},{"@type":"WebSite","@id":"https://r2d27829.github.io/Farm-Client/#website","url":"https://r2d27829.github.io/Farm-Client/","name":"Farm Client","inLanguage":["ru","en"],"publisher":{"@id":"https://r2d27829.github.io/Farm-Client/#project"}},{"@type":"Organization","@id":"https://r2d27829.github.io/Farm-Client/#project","name":"Farm Client","url":"https://r2d27829.github.io/Farm-Client/","logo":"https://r2d27829.github.io/Farm-Client/img/logo.png","sameAs":["https://github.com/R2D27829/Farm-Client","https://funpay.com/users/21841334/"]},{"@type":"SoftwareApplication","@id":"https://r2d27829.github.io/Farm-Client/#launcher","name":"Farm Client","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, macOS, Android","url":"https://r2d27829.github.io/Farm-Client/","downloadUrl":"https://r2d27829.github.io/Farm-Client/versions.html","description":"Farm Client — лаунчер Minecraft и Fabric-мод. Моды и сборки, друзья, кланы, мессенджер, эмоции и косметика. Скачать лаунчер и выбрать лицензию на мод.","publisher":{"@id":"https://r2d27829.github.io/Farm-Client/#project"}}]}</script>
-<link rel="stylesheet" href="site-theme.css?v=1380-design2"><script src="site-shell.js?v=1380-design1"></script></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Farm Client — лаунчер и Fabric-мод Minecraft</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Farm Client — лаунчер Minecraft и Fabric-мод: сборки, оптимизация FPS, друзья, кланы, мессенджер, эмоции и косметика.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" href="img/logo.png">
+  <link rel="canonical" href="https://r2d27829.github.io/Farm-Client/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="ru" href="https://r2d27829.github.io/Farm-Client/">
+  <link rel="alternate" hreflang="en" href="https://r2d27829.github.io/Farm-Client/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://r2d27829.github.io/Farm-Client/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Farm Client">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Farm Client — лаунчер и Fabric-мод Minecraft">
+  <meta property="og:description" content="Сборки, оптимизация FPS, кланы, мессенджер, эмоции и косметика в одной среде. Поддержка Minecraft 1.16.5, 1.21.4, 1.21.11 и 26.3.">
+  <meta property="og:url" content="https://r2d27829.github.io/Farm-Client/">
+  <meta property="og:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Farm Client — лаунчер и Fabric-мод Minecraft">
+  <meta name="twitter:description" content="Лаунчер Minecraft и Fabric-мод: сборки, оптимизация FPS, кланы, мессенджер, эмоции и косметика.">
+  <meta name="twitter:image" content="https://r2d27829.github.io/Farm-Client/img/gold.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://r2d27829.github.io/Farm-Client/#website","url":"https://r2d27829.github.io/Farm-Client/","name":"Farm Client","inLanguage":"ru"},{"@type":"SoftwareApplication","name":"Farm Client","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, macOS, Android","url":"https://r2d27829.github.io/Farm-Client/","image":"https://r2d27829.github.io/Farm-Client/img/gold.webp","softwareVersion":"1.38.0","description":"Лаунчер Minecraft и Fabric-мод: сборки, оптимизация FPS, друзья, кланы, мессенджер, эмоции и косметика.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"Бесплатный лаунчер и 3 дня пробного периода"}}]}</script>
+  <link rel="preload" as="image" href="img/gold.webp">
+  <link rel="stylesheet" href="styles.css?v=30">
+</head>
 <body>
-<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="dots"></div></div>
-<header class="nav" id="nav"><div class="in">
-  <a class="logo" href="#top"><img src="img/logo.png" alt="" width="30" height="30">FARM <b>CLIENT</b></a>
-  <nav class="links" id="links"><a href="#features">Возможности</a><a href="#themes">Стили</a><a href="#pricing">Тарифы</a><a href="#news">Новости</a><a href="#faq">FAQ</a><a href="u.html">Игроки</a><a href="clans.html">Кланы</a><a href="gallery.html">Галерея</a></nav>
-  <div class="right"><a class="ib hide-m" href="en.html" title="English">EN</a><a class="btn sm hide-m" href="account.html">Кабинет</a><a class="btn sm g" href="#download">Скачать</a><button class="ib burger" id="burger" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</div></header>
-<div class="mnav" id="mnav"><a href="#features">Возможности</a><a href="#themes">Стили</a><a href="#pricing">Тарифы</a><a href="#news">Новости</a><a href="#faq">FAQ</a><a href="u.html">Игроки</a><a href="clans.html">Кланы</a><a href="gallery.html">Галерея</a><a href="chat.html">Мессенджер</a><a href="account.html">Кабинет</a><a href="en.html">English</a></div>
-
-<main id="top">
-<section class="hero wrap">
-  <a class="badge rv" href="#news"><i>Новое</i><span id="ver">Версия 1.38.0 — эмоции, косметика и SHOP</span><span class="ar">→</span></a>
-  <h1>Farm Client<br><span class="gt">лаунчер и мод Minecraft</span></h1>
-  <p class="lead">Farm Client объединяет лаунчер Minecraft и Fabric-мод: моды и сборки, друзья, кланы и мессенджер. Лаунчер бесплатный, доступ к моду — по выбранной лицензии.</p>
-  <p class="lead" style="margin-top:14px;font-size:14px">Необязательный вход через Google помогает войти в Farm ID или привязать Google к существующему аккаунту. Данные профиля используются для авторизации. <a href="privacy.html" style="text-decoration:underline">Политика конфиденциальности</a>.</p>
-  <div class="cta rv" id="download"><a class="btn g" id="dl" href="https://github.com/R2D27829/Farm-Client/releases/download/v1.37.1/FarmClient-Setup-1.37.1-Windows-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span id="dl-t">Установить на Windows</span></a><a class="btn farm-all-versions" href="versions.html">Все версии <span aria-hidden="true">→</span></a><a class="btn" href="#features">Смотреть возможности</a></div>
-  <div class="dlinfo rv"><span id="dl-info">Бесплатно · Windows · Linux · Android</span> <span id="dl-other"></span></div>
-  <div class="stage rv" id="stage">
-    <div class="chip c1"><span class="e">🛡️</span><div>Farm Legends<small>Клан · 12 в сети</small></div></div>
-    <div class="chip c2"><span class="e">⚡</span><div>240 FPS<small>Профиль «Средний ПК»</small></div></div>
-    <div class="chip c3"><span class="e">🎤</span><div>Голосовое от друга<small>0:14</small></div></div>
-    <div class="screen" id="screen"><img src="img/gold.webp" alt="Farm Client" width="1100" height="653" fetchpriority="high"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-depth" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-slate"></div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+    <div class="grain-layer"></div>
   </div>
-</section>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<div class="marquee" aria-hidden="true"><div class="tr"><span>Fabric 1.16.5</span><span>1.21.4</span><span>1.21.11</span><span>26.3</span><span>Modrinth</span><span>CurseForge</span><span>Discord</span><span>Sodium</span><span>Iris</span><span>Radmin VPN</span><span>ZeroTier</span><span>Ely.by</span><span>Microsoft</span><span>Android</span><span>Fabric 1.16.5</span><span>1.21.4</span><span>1.21.11</span><span>26.3</span><span>Modrinth</span><span>CurseForge</span><span>Discord</span><span>Sodium</span><span>Iris</span><span>Radmin VPN</span><span>ZeroTier</span><span>Ely.by</span><span>Microsoft</span><span>Android</span></div></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-<section id="features" class="wrap">
-  <div class="head rv"><span class="eyebrow">Возможности</span><h2>Всё, что нужно,<br>уже <span class="gt">внутри</span></h2><p>Ставишь лаунчер, жмёшь «Играть» — Java, моды, оптимизация и настройки подтянутся сами.</p></div>
-  <div class="bento">
-    <div class="card s4 rv"><span class="tagl">Лаунчер</span><h3>Одна кнопка до игры</h3><p>Любая версия от 1.16.5 до 26.x, Fabric, Forge и Quilt. «Продолжить» последний сервер или мир в один клик, проверка конфликтов модов перед запуском.</p><div class="v-launch"><img src="img/gold.webp" alt="Главная страница лаунчера Farm Client — стиль Классика" loading="lazy" width="1100" height="653"></div></div>
-    <div class="card s2 rv"><h3>Кланы</h3><p>Роли, трофеи за часы в игре, заявки и клановый чат.</p><div class="vis"><div class="mini">
-      <div class="clan"><div class="bd">🛡️</div><div><b>Farm Legends</b><small>#P2Q8LR · открытый</small></div><div class="tro">🏆 1 284</div></div>
-      <div class="mem"><i style="background:#ffcf6b">S</i><i style="background:#7ad3ff">K</i><i style="background:#9cf0a0">M</i><i style="background:#ff9db0">A</i><i style="background:#c9b5ff">+</i><span><b>●</b> 12 в сети</span></div>
-      <div class="roles"><em>Лидер</em><em>Соруководитель</em><em>Старейшина</em></div></div></div></div>
-    <div class="card s2 rv"><h3>Мессенджер</h3><p>Фото, видео, голосовые и приглашения в мир.</p><div class="vis"><div class="chat">
-      <div class="bub">го на сервер? 👀</div>
-      <div class="bub me voice"><span class="pl">▶</span><span class="wave"><i style="height:6px;animation-delay:-0.00s"></i><i style="height:12px;animation-delay:-0.09s"></i><i style="height:18px;animation-delay:-0.18s"></i><i style="height:9px;animation-delay:-0.27s"></i><i style="height:15px;animation-delay:-0.36s"></i><i style="height:20px;animation-delay:-0.45s"></i><i style="height:11px;animation-delay:-0.54s"></i><i style="height:7px;animation-delay:-0.63s"></i><i style="height:14px;animation-delay:-0.72s"></i><i style="height:18px;animation-delay:-0.81s"></i><i style="height:10px;animation-delay:-0.90s"></i><i style="height:6px;animation-delay:-0.99s"></i><i style="height:13px;animation-delay:-1.08s"></i><i style="height:17px;animation-delay:-1.17s"></i><i style="height:8px;animation-delay:-1.26s"></i></span><small style="opacity:.7">0:14</small></div>
-      <div class="bub inv">🌍 <span>Мир «Ферма»</span><span class="go">▶ Зайти</span></div></div></div></div>
-    <div class="card s2 rv"><h3>Высокий FPS</h3><p>Sodium, Lithium и профили под твой ПК.</p><div class="vis"><div class="bars">
-      <div class="bar v"><div><span>Ванилла</span><b>62 FPS</b></div><div class="t"><i style="--w:26%"></i></div></div>
-      <div class="bar f"><div><span>Farm Client</span><b>240 FPS</b></div><div class="t"><i style="--w:96%"></i></div></div>
-      <div class="pf"><em>Слабый</em><em class="on">Средний</em><em>Мощный</em></div></div></div></div>
-    <div class="card s2 rv"><h3>Моды и сборки</h3><p>Modrinth и CurseForge в лаунчере, «Обновить всё».</p><div class="vis"><div class="mods">
-      <div class="mod"><span class="ic">🟢</span><div>Sodium<small>Modrinth</small></div><span class="tg"></span></div>
-      <div class="mod"><span class="ic">✨</span><div>Iris Shaders<small>Modrinth</small></div><span class="tg"></span></div>
-      <div class="mod"><span class="ic">🗺️</span><div>Xaero's Minimap<small>CurseForge</small></div><span class="tg off"></span></div></div></div></div>
-    <div class="card s3 rv wide-m purchase-terms"><h3>Условия покупки</h3><p>Лаунчер бесплатный — покупаешь лицензию на мод Farm Client.</p><ul class="terms-list"><li>Цена и срок доступа — по выбранному тарифу в магазине.</li><li>Привязка к ПК зависит от выбранного тарифа.</li><li>Срок считается с момента активации: Настройки → Лицензия.</li><li>Для запуска нужен интернет и действующая лицензия.</li></ul><div class="terms-actions"><a class="btn" href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">Купить на FunPay <span aria-hidden="true">→</span></a></div></div>
-    <div class="card s3 rv wide-m"><span class="tagl">Android 1.4</span><h3>Farm Client в телефоне</h3><p>Друзья, кланы и мессенджер всегда с тобой.</p><div class="v-android"><ul><li>Уведомления: новости, чат клана</li><li>Запуск игры на ПК с телефона</li><li>Галерея, кабинет и покупка ключа</li></ul>
-      <div class="phone"><div class="tm">14:32</div><div class="nt"><span class="ai"></span><div><b>Farm Client 1.22.0</b><small>Кланы, профили и быстрый старт</small></div></div><div class="nt"><span class="ai"></span><div><b>🛡️ Farm Legends</b><small>3 новых сообщения в чате клана</small></div></div><div class="pc">▶ Запустить на ПК</div></div></div></div>
-  </div>
-  <div class="more"><div class="sm-card rv"><div class="ic">🤝</div><h4>Сборки для друзей</h4><p>Код или файл .farmpack — у друга такая же сборка.</p></div><div class="sm-card rv"><div class="ic">🌐</div><h4>Игра по сети</h4><p>Radmin VPN, ZeroTier, Hamachi: видно миры друзей.</p></div><div class="sm-card rv"><div class="ic">💬</div><h4>Discord</h4><p>Статус, «Присоединиться» и скрин в канал.</p></div><div class="sm-card rv"><div class="ic">☁️</div><h4>Облачные конфиги</h4><p>Сменил ПК — все настройки на месте.</p></div><div class="sm-card rv"><div class="ic">📸</div><h4>Скриншоты</h4><p>Все версии в одном окне, отправка другу из игры.</p></div><div class="sm-card rv"><div class="ic">👤</div><h4>Профиль игрока</h4><p>Часы, клан, статус «в игре на сервере…».</p></div><div class="sm-card rv"><div class="ic">🎨</div><h4>Галерея</h4><p>Темы, конфиги и сборки от игроков.</p></div><div class="sm-card rv"><div class="ic">⌨️</div><h4>Горячие клавиши</h4><p>Ctrl+Enter — играть, F1 — все сочетания.</p></div></div>
-</section>
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a class="site-logo" href="#top">
+        <img src="img/logo.png" alt="" width="22" height="22">
+        <b>FARM <span class="logo-gold">CLIENT</span></b>
+      </a>
 
-<section id="themes" class="wrap themes">
-  <div class="head rv"><span class="eyebrow">Стили</span><h2>Играй <span class="gt">по-своему</span></h2><p>Четыре настроения. Один Farm Client.<br>Переключай темы и смотри, как меняется весь интерфейс.</p></div>
-  <div class="style-picker rv" id="seg" role="tablist" aria-label="Темы лаунчера"><span id="ind" hidden></span>
-    <button data-i="0" class="on" role="tab" aria-selected="true"><span class="style-colors" style="--s1:#0c0c0e;--s2:#302718;--s3:#f2b544"></span><span>Классика<small>Фирменное золото</small></span></button>
-    <button data-i="1" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#101113;--s2:#343539;--s3:#e6e6e6"></span><span>Минимализм<small>Тихий монохром</small></span></button>
-    <button data-i="2" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#0b1d35;--s2:#215f98;--s3:#62a9d5"></span><span>Яблочная<small>Холодное стекло iOS</small></span></button>
-    <button data-i="3" role="tab" aria-selected="false"><span class="style-colors" style="--s1:#101419;--s2:#233a50;--s3:#69aafa"></span><span>Океан<small>Глубокий синий</small></span></button>
-  </div>
-  <div class="style-preview rv"><div class="style-preview-bar"><span class="style-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="theme-preview-name">Классика</b><span>Превью темы</span></div>
-    <div class="tframe"><img id="timg" src="img/style-gold.webp" alt="Превью классической темы лаунчера Farm Client" loading="eager" width="1280" height="800"></div>
-    <div class="style-preview-footer"><p class="tcap" id="tcap">Золото Farm Client, тёмные панели и мягкий свет.</p><a href="gallery.html" class="style-gallery">Больше тем в галерее <span aria-hidden="true">↗</span></a></div>
-  </div><p class="style-preview-note">Интерфейс лаунчера. Данные в превью показаны для примера.</p><div class="prog" id="prog" hidden></div>
-</section>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Меню">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Меню</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="clans.html">Кланы</a></li>
+          <li><a href="gallery.html">Галерея</a></li>
+          <li><a href="versions.html">Версии</a></li>
+          <li><a href="chat.html">Чат</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="buy.html">Тарифы</a></li>
+          <li><a href="u.html">Игроки</a></li>
+          <li class="nav-mobile-only"><a href="account.html">Кабинет</a></li>
+        </ul>
+      </nav>
 
-<section class="wrap" style="padding-top:110px"><div class="stats">
-  <div class="stat rv"><b class="gt" data-n="4">4</b><span>версии Minecraft</span></div><div class="stat rv"><b class="gt" data-n="100" data-s="+">100+</b><span>модулей в моде</span></div>
-  <div class="stat rv"><b class="gt" data-n="1">1</b><span>клик до игры</span></div><div class="stat rv"><b class="gt" data-n="3">3</b><span>дня бесплатно</span></div>
-</div></section>
+      <div class="header-actions">
+        <div class="ui-switch" role="group" aria-label="Акцент интерфейса">
+          <button type="button" data-ui="new" aria-pressed="true">Новый</button>
+          <button type="button" data-ui="classic" aria-pressed="false">Классика</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="account.html">Кабинет</a>
+        <a class="btn btn-primary btn-sm" href="#downloads">Скачать</a>
+      </div>
+    </div>
+  </header>
 
-<section id="pricing" class="wrap">
-  <div class="head rv"><span class="eyebrow">Тарифы</span><h2>Простые <span class="gt">цены</span></h2><p>Лаунчер бесплатный. Лицензия открывает все модули мода — сначала попробуй бесплатно.</p></div>
-  <div class="plans" id="pricing-plans">
-    <div class="plan rv"><h3>Пробный период</h3><div class="pr">0 ₽ <small>/ 3 дня</small></div><div class="ds">Один раз на ПК — прямо в лаунчере</div><ul><li>Все модули Farm Client</li><li>Только Minecraft 1.21.4</li><li>Без карты и оплаты</li></ul><a class="btn" href="#download">Попробовать</a></div>
-    <div class="pricing-status" id="pricing-state" role="status">Загружаем тарифы…</div>
-    <template id="paid-plan-template"><div class="plan"><h3 data-t></h3><div class="pr"><span data-p></span> ₽ <small data-term></small></div><div class="ds" data-d></div><ul><li>Все модули Farm Client</li><li>Все обновления</li><li>Облачные конфиги</li><li data-bind></li></ul><a class="btn" href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">Купить на FunPay</a></div></template>
-  </div>
-  <p class="pnote rv">Покупка и выдача кодов — на <a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">FunPay</a>. Выбери предложение с нужным сроком и привязкой к ПК. Итоговая сумма зависит от способа оплаты и комиссий FunPay.</p>
-</section>
+  <main id="main">
+    <!-- Hero (centered editorial + interactive product stage) -->
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <div class="version-pill">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span id="hero-ver">v1.38.0 · Fabric 1.16.5 / 1.21.4 / 1.21.11 / 26.3</span>
+        </div>
+        <h1>Лаунчер и мод Minecraft без лишнего</h1>
+        <p class="hero-desc">Сборки, оптимизация FPS, кланы, мессенджер, эмоции и косметика в одной среде. Лаунчер бесплатный — доступ к моду по выбранной лицензии.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="hero-dl" href="https://github.com/R2D27829/Farm-Client/releases/download/v1.37.1/FarmClient-Setup-1.37.1-Windows-x64.exe">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            <span id="hero-dl-label">Установить для Windows</span>
+          </a>
+          <a class="btn" href="versions.html">Все версии</a>
+        </div>
+        <p class="hero-meta" id="hero-dl-meta">Бесплатный лаунчер · Windows · macOS · Linux · Android</p>
+        <p class="hero-legal">Необязательный вход через Google используется для авторизации в Farm ID. <a href="privacy.html">Политика конфиденциальности</a>.</p>
+      </div>
 
-<section class="wrap" style="padding-top:32px;padding-bottom:32px"><div style="padding:28px;border:1px solid #6c5324;border-radius:24px;background:linear-gradient(120deg,#211a0d,#101014)"><span class="eyebrow">FARM COINS / СКОРО</span><h2 style="margin:12px 0">1500 Farm Coins за 100 ₽</h2><p style="color:var(--muted);margin-bottom:20px">Монеты для SHOP — отдельно от лицензии на мод. Оплата пока не подключена.</p><a class="btn" href="farm-coins.html">Посмотреть пакет →</a></div></section>
-<section id="news" class="wrap">
-  <div class="head rv"><span class="eyebrow">Новости</span><h2>Что <span class="gt">нового</span></h2><p>Те же новости видно на главной в лаунчере.</p></div>
-  <div class="news" id="news-list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-</section>
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-stage-inner">
+        <figure class="frame hero-frame" id="hero-frame" style="margin:0">
+          <div class="frame-bar">
+            <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="hero-stage-label">FARM CLIENT · LAUNCHER v1.38.0</span>
+          </div>
+          <img id="hero-stage-img" src="img/gold.webp" alt="Главный экран лаунчера Farm Client 1.38.0" width="1100" height="653" fetchpriority="high">
+          <div class="hero-modules" role="group" aria-label="Быстрое переключение превью и модулей">
+            <button type="button" class="mod-chip" aria-pressed="true" data-stage-img="img/gold.webp" data-stage-label="КЛАССИКА · ЗОЛОТО FARM CLIENT"><i></i>Classic Gold</button>
+            <button type="button" class="mod-chip" aria-pressed="false" data-stage-img="img/minimal.webp" data-stage-label="МИНИМАЛИЗМ · МАТОВЫЙ МОНОХРОМ"><i></i>Deluxe Matte</button>
+            <button type="button" class="mod-chip" aria-pressed="false" data-stage-img="img/apple.webp" data-stage-label="ЯБЛОЧНАЯ · СДЕРЖАННЫЙ ХОЛОДНЫЙ СТИЛЬ"><i></i>Cool Slate</button>
+            <button type="button" class="mod-chip" aria-pressed="false" data-stage-img="img/gold_lan.webp" data-stage-label="СЕТЬ · МИРЫ ДРУЗЕЙ И LAN"><i></i>LAN &amp; Friends</button>
+          </div>
+        </figure>
+        </div>
+      </div>
+    </section>
 
-<section id="how" class="wrap">
-  <div class="head rv"><span class="eyebrow">Старт</span><h2>Три шага — и ты <span class="gt">в игре</span></h2></div>
-  <div class="steps"><div class="step rv"><div class="n">1</div><h3>Скачай</h3><p>Windows: новый ПК — база 1.37.1, затем обновление 1.38.0. macOS — DMG, Linux — AppImage, Android — APK. Не удаляй пользовательские данные при обновлении.</p></div><div class="step rv"><div class="n">2</div><h3>Войди</h3><p>Microsoft, Ely.by или офлайн-ник. Мастер первого запуска всё настроит.</p></div><div class="step rv"><div class="n">3</div><h3>Играй</h3><p>Выбери версию и жми «Играть». Друзья и кланы — во вкладке «Друзья».</p></div></div>
-</section>
+    <!-- Stats strip -->
+    <div class="stats-band">
+      <div class="wrap stats-grid">
+        <div class="stat-cell"><b data-count="4" data-suffix=" версии MC">4 версии MC</b><span>1.16.5 · 1.21.4 · 1.21.11 · 26.3</span></div>
+        <div class="stat-cell"><b data-count="100" data-suffix="+ модулей">100+ модулей</b><span>HUD, визуалы и утилиты</span></div>
+        <div class="stat-cell"><b data-count="1" data-suffix=" клик">1 клик</b><span>Запуск и проверка конфликтов</span></div>
+        <div class="stat-cell"><b data-count="3" data-suffix=" дня">3 дня</b><span>Пробный период без карты</span></div>
+      </div>
+    </div>
 
-<section id="faq" class="wrap">
-  <div class="head rv"><span class="eyebrow">FAQ</span><h2>Частые <span class="gt">вопросы</span></h2></div>
-  <div class="faq"><details class="q rv"><summary>Можно ли использовать на любом сервере?</summary><div class="a">Нет единого разрешения для всех серверов. Даже визуальные функции и автоматизация могут нарушать местные правила. Перед игрой проверь правила и отключи запрещённые функции. Гарантии отсутствия банов нет. <a href="terms.html">Условия использования</a>.</div></details><details class="q rv"><summary>Какие версии Minecraft?</summary><div class="a">Мод Farm Client — 1.16.5, 1.21.4, 1.21.11 и 26.x (Fabric). Лаунчер ставит любую ванильную, Fabric, Quilt, Forge или NeoForge версию.</div></details><details class="q rv"><summary>Где взять ключ?</summary><div class="a">Купи код на <a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">FunPay</a>, получи его в заказе и введи в лаунчере: Настройки → Лицензия. Сначала можно взять пробный период на 3 дня.</div></details><details class="q rv"><summary>Windows ругается на файл</summary><div class="a">Лаунчер не подписан платным сертификатом, поэтому SmartScreen может предупредить. Сверь источник и SHA-256 в описании релиза. Не отключай защиту целиком; если сомневаешься — обратись в поддержку.</div></details><details class="q rv"><summary>Как запустить на Linux?</summary><div class="a"><code>chmod +x FarmClient-*.AppImage</code> и запусти. Если не стартует — поставь <code>libfuse2</code> (<code>sudo apt install libfuse2</code>).</div></details><details class="q rv"><summary>Как играть с другом?</summary><div class="a">Оба в одной сети Radmin VPN или ZeroTier → хост открывает мир → друг жмёт «Зайти» во вкладке «Сеть». Или отправь приглашение в мессенджере.</div></details></div>
-  <div class="faqmore rv"><a class="btn sm" href="faq.html">Вся база знаний →</a></div>
-</section>
+    <!-- Features Bento -->
+    <section class="wrap" id="features">
+      <div class="section-head rv">
+        <span class="eyebrow">Что внутри</span>
+        <h2>Инструменты для стабильной игры</h2>
+        <p class="section-lead">Ставишь лаунчер и нажимаешь «Играть» — Java, оптимизация, моды и конфиги подтянутся сами.</p>
+      </div>
 
-<section class="farm-downloads wrap" id="downloads" aria-labelledby="downloads-title">
-  <div class="head"><span class="eyebrow">ТВОЯ СИСТЕМА. ТВОЙ FARM.</span><h2 id="downloads-title">Скачать <span class="gt">Farm Client</span></h2><p>Актуальный выпуск — 1.38.0. На Windows для нового ПК сначала нужна база 1.37.1; обновление 1.38.0 запускается в прежней папке.</p></div>
-  <div class="farm-dl-grid" id="farm-platform-downloads" aria-live="polite"></div>
-  <p class="farm-dl-note" id="farm-download-note"></p><p><a class="btn" href="install.html">Установка с нуля и обновление →</a></p>
-  <h3 class="farm-version-title">Другие версии</h3><p class="farm-version-subtitle">Предыдущие релизы по системам. Старая версия лаунчера сама по себе не означает поддержку старой Windows.</p>
-  <div class="farm-archive" id="farm-version-archive"></div>
-  <p><a class="btn" href="versions.html">Все версии · Windows / macOS / Linux / Android →</a></p>
-  <a class="farm-release-link" href="https://github.com/R2D27829/Farm-Client/releases">Все релизы на GitHub ↗</a>
-</section>
+      <div class="bento-grid">
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          <h3>Лаунчер в 1 клик</h3>
+          <p>Любая версия от 1.16.5 до 26.x, Fabric, Forge, Quilt и NeoForge. «Продолжить» последний сервер и проверка конфликтов до запуска.</p>
+          <div class="bento-meta">
+            <div class="meta-row"><span>Проверка целостности</span><strong class="pill-on">SHA-256</strong></div>
+            <div class="meta-row"><span>Изоляция версий</span><strong>ON</strong></div>
+          </div>
+        </article>
 
-<div class="wrap"><div class="final rv"><img src="img/logo.png" alt="" width="64" height="64"><h2>Готов к <span class="gt">игре?</span></h2><p>Скачай Farm Client — первые 3 дня все функции бесплатно.</p><div class="cta"><a class="btn g" href="#downloads">Скачать</a><a class="btn" href="account.html">Открыть кабинет</a></div></div></div>
-</main>
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
+          <h3>Высокий FPS</h3>
+          <p>Sodium, Lithium и профили под «Слабый», «Средний» и «Мощный» ПК с подбором аргументов JVM.</p>
+          <div class="bento-meta">
+            <div class="fps-bar-wrap">
+              <div class="fps-label"><span>Vanilla</span><span class="mono">62 FPS</span></div>
+              <div class="fps-track"><i style="--bar-scale:0.26"></i></div>
+            </div>
+            <div class="fps-bar-wrap">
+              <div class="fps-label"><span>Farm Client</span><span class="mono">240 FPS</span></div>
+              <div class="fps-track hi"><i style="--bar-scale:0.94"></i></div>
+            </div>
+          </div>
+        </article>
 
-<footer><div class="wrap"><div class="fgrid">
-  <div class="about"><a class="logo" href="#top"><img src="img/logo.png" alt="" width="30" height="30">FARM <b>CLIENT</b></a><p>Лаунчер Minecraft и Fabric-мод: моды, сборки, кланы, мессенджер и Android-приложение.</p></div>
-  <div><h5>Продукт</h5><a href="farm-coins.html">Farm Coins · скоро</a><a href="#features">Возможности</a><a href="#pricing">Тарифы</a><a href="https://github.com/R2D27829/Farm-Client/releases">Все версии</a><a href="buy.html">Купить ключ</a></div>
-  <div><h5>Сообщество</h5><a href="u.html">Игроки</a><a href="clans.html">Кланы</a><a href="gallery.html">Галерея</a><a href="chat.html">Мессенджер</a><a href="join.html">Приглашение в игру</a></div>
-  <div><h5>Помощь</h5><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a><a href="install.html">Установка и обновление</a><a href="emotes.html">Эмоции и косметика</a><a href="minecraft-versions.html">Версии Minecraft</a><a href="play-with-friends.html">Игра с друзьями</a><a href="faq.html">База знаний</a><a href="account.html">Кабинет</a><a href="https://github.com/R2D27829/Farm-Client">GitHub</a><a href="en.html">English</a></div>
-</div><div class="fbot"><span>© 2026 Farm Client</span><span>Не связан с Mojang и Microsoft</span></div></div></footer>
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>Моды и сборки</h3>
+          <p>Каталог Modrinth и CurseForge прямо внутри лаунчера, обновление в один клик и обмен сборками через <span class="mono">.farmpack</span>.</p>
+          <div class="bento-meta">
+            <div class="meta-row"><span>Modrinth API</span><strong class="pill-on">SYNC</strong></div>
+            <div class="meta-row"><span>CurseForge</span><strong class="pill-on">SYNC</strong></div>
+          </div>
+        </article>
 
-<script>const L={loc:"ru",ver:v=>"Версия {v} — эмоции, косметика и SHOP".replace('{v}',v),dl:o=>"Скачать для {o}".replace('{o}',o),info:(k,s,d)=>"Бесплатно · {k} · {s} МБ · {d}".replace('{k}',k).replace('{s}',s).replace('{d}',d),other:"Другие системы:",news:"Новость",more:"Подробнее",os:{"win": "Windows", "linux": "Linux", "android": "Android"},kind:{"win": "установщик .exe", "linux": ".AppImage", "android": ".apk для телефона"},themes:[["style-gold", "Классика", "Золото Farm Client, тёмные панели и мягкий свет."], ["style-minimal", "Минимализм", "Спокойный монохром, чистые линии и ничего лишнего."], ["style-apple", "Яблочная", "Синие оттенки ранних iOS, прохладное стекло и лёгкие блики."], ["style-ocean", "Океан", "Глубокий синий фон и мягкие голубые акценты."]]}
-const R='R2D27829/Farm-Client',API='https://farmclient-api.farmclient.workers.dev',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{const rf=new URLSearchParams(location.search).get('ref');if(rf)localStorage.setItem('fc_ref',rf)}catch(e){}
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// навигация: фон при прокрутке, активный раздел, мобильное меню
-const nav=$('#nav'),mnav=$('#mnav');
-const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);tilt()};addEventListener('scroll',onScroll,{passive:true});
-$('#burger').onclick=()=>mnav.classList.toggle('open');mnav.onclick=e=>{if(e.target.closest('a'))mnav.classList.remove('open')};
-document.addEventListener('click',e=>{if(!e.target.closest('#mnav,#burger'))mnav.classList.remove('open')});
-const secs=['features','themes','pricing','news','faq'].map(id=>document.getElementById(id));
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&sio.observe(s));
-// наклон скриншота в hero выпрямляется при прокрутке
-const scr=$('#screen');function tilt(){if(RM||!scr)return;const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.55)));scr.style.setProperty('--tilt',(16*(1-p)).toFixed(2)+'deg');scr.style.setProperty('--sc',(.94+.06*p).toFixed(3))}
-tilt();
-// подсветка карточек за курсором
-$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
-// появление и счётчики
-const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(!n||RM){return}let t0;const f=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1200),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
-$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});
-// Platform downloads and previous releases are rendered by downloads.js.
-// Тарифы — только настройки администратора, без цен и сроков в HTML.
-const pricingGrid=$('#pricing-plans'),pricingState=$('#pricing-state'),paidTemplate=$('#paid-plan-template');
-const pricingRu=document.documentElement.lang==='ru',dayForms=['день','дня','дней'];
-const planTerm=n=>n===0?(pricingRu?'навсегда':'lifetime'):pricingRu?'/ '+n+' '+dayForms[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2]:'/ '+n+' '+(n===1?'day':'days');
-let pricingBusy=false;
-async function loadPricing(){
- if(pricingBusy)return;pricingBusy=true;
- try{
-  const r=await fetch('funpay-prices.json',{cache:'no-store'});if(!r.ok)throw new Error('shop');const s=await r.json();if(!Array.isArray(s.plans))throw new Error('plans');
-  const plans=s.plans.filter(p=>p&&typeof p.id==='string'&&Number.isFinite(Number(p.price))&&Number(p.price)>0&&Number.isInteger(Number(p.days))&&Number(p.days)>=0&&!p.off);
-  pricingGrid.querySelectorAll('[data-shop-plan]').forEach(el=>el.remove());
-  for(const p of plans){const el=paidTemplate.content.firstElementChild.cloneNode(true);el.dataset.shopPlan=p.id;el.id='pl-'+p.id;
-   if(/^https:\/\/funpay\.com\/lots\/offer\?id=\d+$/.test(p.url||''))el.querySelector('a.btn').href=p.url;el.querySelector('[data-t]').textContent=p.title||p.id;el.querySelector('[data-p]').textContent=new Intl.NumberFormat(pricingRu?'ru-RU':'en-US',{maximumFractionDigits:2}).format(Number(p.price));
-   el.querySelector('[data-term]').textContent=planTerm(Number(p.days));const desc=el.querySelector('[data-d]');desc.textContent=p.desc||'';desc.hidden=!p.desc;
-   el.querySelector('[data-bind]').textContent=p.hwid===false?(pricingRu?'Без привязки к ПК':'Not bound to a PC'):(pricingRu?'Привязка к твоему ПК':'Bound to your PC');pricingGrid.append(el);
-  }
-  pricingState.hidden=!!plans.length;pricingState.textContent=pricingRu?'Платные тарифы сейчас недоступны.':'Paid plans are currently unavailable.';
- }catch{
-  if(!pricingGrid.querySelector('[data-shop-plan]')){pricingState.hidden=false;pricingState.textContent=pricingRu?'Не удалось загрузить цены. ':'Could not load prices. ';const a=document.createElement('a');a.href='https://funpay.com/users/21841334/';a.referrerPolicy='no-referrer';a.textContent=pricingRu?'Открыть магазин':'Open the store';pricingState.append(a)}
- }finally{pricingBusy=false}
-}
-loadPricing();setInterval(()=>{if(!document.hidden)loadPricing()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadPricing()});
-// новости
-const fresh=l=>{const now=Date.now();let upd=false;return l.filter(x=>{if(x.hide||(x.until&&Date.parse(x.until)<now))return false;if(x.pinned)return true;const t=Date.parse(x.date||'')||0;if(t&&now-t>60*864e5)return false;if(/обновлен|update/i.test(x.tag||'')){if(upd)return false;upd=true}return true}).slice(0,3)};
-Promise.all([fetch('news.json?t='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch(API+'/api/news').then(r=>r.json()).catch(()=>[])]).then(([a,b])=>{const seen=new Set(),l=[...(Array.isArray(b)?b:[]),...(Array.isArray(a)?a:[])].filter(x=>{const k=(x.title||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>(!!y.pinned-!!x.pinned)||String(y.date||'').localeCompare(String(x.date||'')));
- const f=fresh(l);$('#news-list').innerHTML=f.length?f.map(n=>`<article class="nw"><div class="m"><em>${esc(n.tag||L.news)}</em>${esc(n.date)}</div>${n.author || n.official ? `<div class="news-author${n.official ? ' official' : ''}">${n.official ? (L.loc==='ru'?'Официальный Farm Client':'Official Farm Client') : esc(n.author)}</div>` : ''}<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${n.url?`<a class="more-l" href="${esc(n.url)}">${L.more} →</a>`:''}</article>`).join(''):'<p style="color:var(--muted);text-align:center;grid-column:1/-1">—</p>'});
-// Theme preview: user-controlled, keyboard accessible, no automatic carousel.
-const TH=L.themes;let ti=0,themeGeneration=0;const timg=$('#timg'),seg=$('#seg');
-function tset(i){
- i=(i+TH.length)%TH.length;ti=i;const g=++themeGeneration;
- seg.querySelectorAll('button').forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-selected',String(k===i));x.tabIndex=k===i?0:-1});
- $('#theme-preview-name').textContent=TH[i][1];$('#tcap').textContent=TH[i][2];
- const image=new Image();image.onload=()=>{if(g!==themeGeneration)return;timg.src=image.src;timg.alt='Превью темы «'+TH[i][1]+'» лаунчера Farm Client';timg.classList.remove('fade')};image.onerror=()=>{if(g===themeGeneration)timg.classList.remove('fade')};
- if(!RM)timg.classList.add('fade');image.src='img/'+TH[i][0]+'.webp';
-}
-seg.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)tset(+b.dataset.i)};
-seg.onkeydown=e=>{let i=ti;if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else if(e.key==='Home')i=0;else if(e.key==='End')i=TH.length-1;else return;e.preventDefault();tset(i);seg.querySelectorAll('button')[ti].focus()};
-tset(0);TH.forEach(t=>{new Image().src='img/'+t[0]+'.webp'});
-</script>
-<script src="cookie-notice.js?v=2" defer></script>
-<script src="legal-links.js?v=1" defer></script><script src="downloads.js?v=1380" defer></script><script src="site-analytics.js?v=2-design1" defer></script></body></html>
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <h3>Кланы и роли</h3>
+          <p>Клановый тег, роли, трофеи за часы в игре, заявки на вступление и общий чат участников.</p>
+          <div class="bento-meta">
+            <div class="meta-row"><span>Farm Legends · #P2Q8LR</span><strong class="pill-on">12 online</strong></div>
+          </div>
+        </article>
+
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h3>Мессенджер</h3>
+          <p>Личные и клановые чаты с фото, видео, голосовыми сообщениями и приглашениями сразу в игровой мир.</p>
+          <div class="bento-meta">
+            <div class="meta-row">
+              <span>Голосовое · 0:14</span>
+              <span class="wave-mini" aria-hidden="true"><i style="block-size:6px"></i><i style="block-size:12px"></i><i style="block-size:9px"></i><i style="block-size:15px"></i><i style="block-size:11px"></i><i style="block-size:7px"></i><i style="block-size:13px"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card rv">
+          <span class="bento-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span>
+          <h3>Android-компаньон</h3>
+          <p>Друзья, клановый чат, уведомления и удалённый запуск игры на ПК прямо с телефона.</p>
+          <div class="bento-meta">
+            <div class="meta-row"><span>Платформа</span><strong>Android APK</strong></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="extras-grid">
+        <div class="extra-item rv">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <div><h4>Игра по сети</h4><p>Radmin VPN, ZeroTier, Hamachi — видно миры друзей.</p></div>
+        </div>
+        <div class="extra-item rv">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <div><h4>Облачные конфиги</h4><p>Сменил ПК — все настройки мода на месте.</p></div>
+        </div>
+        <div class="extra-item rv">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+          <div><h4>Скриншоты</h4><p>Все версии в одном окне, отправка другу из игры.</p></div>
+        </div>
+        <div class="extra-item rv">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          <div><h4>Горячие клавиши</h4><p>Ctrl+Enter — играть, F1 — все сочетания.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Interactive Slider (pulsevisuals inspiration) -->
+    <section class="wrap divider-top" id="compare">
+      <div class="section-head rv">
+        <span class="eyebrow">Сравнение режимов</span>
+        <h2>Классика или матовый минимум</h2>
+        <p class="section-lead">Потяни ползунок (или используй стрелки клавиатуры), чтобы сравнить фирменный золотой стиль Farm Client и сдержанный монохром.</p>
+      </div>
+
+      <div class="compare-box rv" id="compare-box">
+        <img src="img/style-gold.webp" alt="Классический золотой стиль Farm Client" width="1280" height="800">
+        <img class="compare-after" src="img/style-minimal.webp" alt="Сдержанный минималистичный стиль Farm Client" width="1280" height="800">
+        <span class="compare-label left">Минимализм</span>
+        <span class="compare-label right">Классика</span>
+        <div class="compare-divider" aria-hidden="true">
+          <span class="compare-handle">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 18-6-6 6-6m6 0 6 6-6 6"/></svg>
+          </span>
+        </div>
+        <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Ползунок сравнения стилей Минимализм и Классика">
+      </div>
+    </section>
+
+    <!-- Styles Tablist -->
+    <section class="wrap divider-top" id="styles">
+      <div class="styles-top rv">
+        <div>
+          <span class="eyebrow">Кастомизация</span>
+          <h2>Четыре стиля интерфейса</h2>
+          <p class="section-lead">Переключай темы лаунчера — реальные скриншоты интерфейса.</p>
+        </div>
+        <div class="tablist" role="tablist" aria-label="Темы лаунчера" id="style-tabs">
+          <button type="button" role="tab" id="tab-0" aria-selected="true" data-style="0"><span class="swatch" style="background:#efc158" aria-hidden="true"></span>Классика</button>
+          <button type="button" role="tab" id="tab-1" aria-selected="false" tabindex="-1" data-style="1"><span class="swatch" style="background:#dce2ec" aria-hidden="true"></span>Минимализм</button>
+          <button type="button" role="tab" id="tab-2" aria-selected="false" tabindex="-1" data-style="2"><span class="swatch" style="background:#7caee0" aria-hidden="true"></span>Яблочная</button>
+          <button type="button" role="tab" id="tab-3" aria-selected="false" tabindex="-1" data-style="3"><span class="swatch" style="background:#5a8fd6" aria-hidden="true"></span>Океан</button>
+        </div>
+      </div>
+
+      <div class="frame rv" role="tabpanel" id="style-panel" aria-labelledby="tab-0">
+        <div class="frame-bar">
+          <span id="style-bar-label">ТЕМА: КЛАССИКА</span>
+          <span>1280 × 800</span>
+        </div>
+        <img class="style-frame-img" id="style-img" src="img/style-gold.webp" alt="Превью темы Классика в лаунчере Farm Client" width="1280" height="800">
+        <div class="frame-foot">
+          <span id="style-caption">Фирменное золото Farm Client, тёмные панели и спокойный контраст.</span>
+          <a href="gallery.html">Больше тем в галерее →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing + Trust Bar -->
+    <section class="wrap divider-top" id="pricing">
+      <div class="section-head rv">
+        <span class="eyebrow">Лицензирование</span>
+        <h2>Тарифы</h2>
+        <p class="section-lead">Лаунчер бесплатный. Лицензия открывает все модули мода — сначала попробуй бесплатно.</p>
+      </div>
+
+      <div class="plans-grid rv" id="plans-grid">
+        <article class="plan-card">
+          <div class="plan-top"><h3>Пробный период</h3><span class="plan-tag">Триал</span></div>
+          <div class="plan-price">0 ₽</div>
+          <div class="plan-term">/ 3 дня · один раз на ПК</div>
+          <p class="plan-desc">Активация прямо в лаунчере</p>
+          <ul class="plan-list">
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Все модули Farm Client</li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Minecraft 1.21.4</li>
+            <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Без карты и оплаты</li>
+          </ul>
+          <a class="btn" href="#downloads">Попробовать</a>
+        </article>
+      </div>
+
+      <div class="trust-bar rv" aria-label="Гарантии и преимущества">
+        <div class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>SHA-256 проверка файлов</span></div>
+        <div class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 дня без карты</span></div>
+        <div class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Облачные конфиги</span></div>
+        <div class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Покупка через FunPay</span></div>
+      </div>
+
+      <p class="pricing-note">Покупка и выдача кодов — на <a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">FunPay</a>. Итоговая сумма зависит от способа оплаты и комиссий площадки. Срок считается с активации: Настройки → Лицензия.</p>
+
+      <div class="coins-strip rv">
+        <div>
+          <span class="eyebrow" style="margin:0">Farm Coins · скоро</span>
+          <p><strong style="color:var(--text)">1500 Farm Coins за 100 ₽</strong> — монеты для SHOP, отдельно от лицензии на мод. Оплата пока не подключена.</p>
+        </div>
+        <a class="btn btn-sm" href="farm-coins.html">Подробнее →</a>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="wrap divider-top" id="downloads" aria-labelledby="downloads-title">
+      <div class="dl-head-row rv">
+        <div>
+          <span class="eyebrow">Дистрибутивы</span>
+          <h2 id="downloads-title">Скачать Farm Client</h2>
+          <p class="section-lead">Актуальный выпуск — <span class="mono">1.38.0</span>. На Windows для нового ПК сначала нужна база <span class="mono">1.37.1</span>, затем обновление <span class="mono">1.38.0</span> в той же папке.</p>
+        </div>
+        <a class="btn btn-sm" href="https://github.com/R2D27829/Farm-Client/releases">Все релизы на GitHub ↗</a>
+      </div>
+
+      <div class="dl-grid rv" id="dl-grid" aria-live="polite"></div>
+
+      <p class="dl-foot" id="dl-note">Все ссылки ведут только на официальные релизы GitHub. Контрольные суммы SHA-256 сверяйте в описании релиза. <a href="install.html">Инструкция по установке</a>.</p>
+    </section>
+
+    <!-- News -->
+    <section class="wrap divider-top" id="news">
+      <div class="section-head rv">
+        <span class="eyebrow">Журнал обновлений</span>
+        <h2>Новости</h2>
+      </div>
+      <div class="news-grid rv" id="news-grid"></div>
+    </section>
+
+    <!-- Steps -->
+    <section class="wrap divider-top" id="how">
+      <div class="section-head rv">
+        <span class="eyebrow">Быстрый старт</span>
+        <h2>Три шага до игры</h2>
+      </div>
+      <div class="steps-grid rv">
+        <article class="step-card">
+          <span class="step-num">01 / СКАЧАЙ</span>
+          <h3>Установи лаунчер</h3>
+          <p>Windows: новый ПК — база 1.37.1, затем обновление 1.38.0. macOS — DMG, Linux — AppImage, Android — APK.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02 / ВОЙДИ</span>
+          <h3>Подключи аккаунт</h3>
+          <p>Microsoft, Ely.by или офлайн-ник. Мастер первого запуска сам настроит папку игры и профиль.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03 / ИГРАЙ</span>
+          <h3>Запускай сборку</h3>
+          <p>Выбери версию Minecraft и жми «Играть». Друзья и кланы — во вкладке «Друзья».</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="wrap divider-top" id="faq" aria-labelledby="faq-heading">
+      <div class="section-head rv">
+        <span class="eyebrow">Справка</span>
+        <h2 id="faq-heading">Частые вопросы</h2>
+      </div>
+      <div class="accordion rv">
+        <details>
+          <summary>Можно ли использовать на любом сервере?</summary>
+          <div class="faq-body">Единого разрешения для всех серверов нет. Даже визуальные функции и автоматизация могут нарушать местные правила. Проверь правила сервера перед игрой; гарантии отсутствия банов нет. <a href="terms.html">Условия использования</a>.</div>
+        </details>
+        <details>
+          <summary>Какие версии Minecraft поддерживаются?</summary>
+          <div class="faq-body">Мод Farm Client — <code>1.16.5</code>, <code>1.21.4</code>, <code>1.21.11</code> и <code>26.3</code> (Fabric). Сам лаунчер ставит любую ванильную, Fabric, Quilt, Forge или NeoForge версию.</div>
+        </details>
+        <details>
+          <summary>Где взять лицензионный ключ?</summary>
+          <div class="faq-body">Купи код на <a href="https://funpay.com/users/21841334/" referrerpolicy="no-referrer">FunPay</a>, получи его в заказе и введи в лаунчере: Настройки → Лицензия. Сначала можно взять бесплатный пробный период на 3 дня.</div>
+        </details>
+        <details>
+          <summary>Windows SmartScreen предупреждает о файле</summary>
+          <div class="faq-body">Лаунчер не подписан платным сертификатом, поэтому SmartScreen может показать предупреждение. Сверь источник (GitHub) и SHA-256 в описании релиза.</div>
+        </details>
+        <details>
+          <summary>Как запустить на Linux?</summary>
+          <div class="faq-body">Выполни <code>chmod +x FarmClient-*.AppImage</code> и запусти файл. Если не стартует — установи <code>libfuse2</code> (<code>sudo apt install libfuse2</code>).</div>
+        </details>
+        <details>
+          <summary>Как играть с другом по сети?</summary>
+          <div class="faq-body">Подключитесь к одной сети Radmin VPN или ZeroTier → хост открывает мир → друг жмёт «Зайти» во вкладке «Сеть» или по приглашению в мессенджере.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bold Final CTA (deluxelol inspiration) -->
+    <section class="wrap" style="padding-top:1rem">
+      <div class="final-cta rv">
+        <img src="img/logo.png" alt="" width="46" height="46">
+        <h2>Готов к игре?</h2>
+        <p>Скачай бесплатный лаунчер — первые 3 дня все модули мода доступны без карты и оплаты.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#downloads">Скачать Farm Client</a>
+          <a class="btn" href="account.html">Открыть кабинет</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="fc-oled-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="site-logo" href="#top"><img src="img/logo.png" alt="" width="22" height="22"><b>FARM <span class="logo-gold">CLIENT</span></b></a>
+          <p>Лаунчер Minecraft и Fabric-мод: сборки, оптимизация FPS, кланы, мессенджер и Android-компаньон.</p>
+        </div>
+        <div class="fcol">
+          <h5>Продукт</h5>
+          <a href="#features">Возможности</a>
+          <a href="#compare">Сравнение</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#downloads">Скачать</a>
+          <a href="farm-coins.html">Farm Coins</a>
+        </div>
+        <div class="fcol">
+          <h5>Сообщество</h5>
+          <a href="u.html">Игроки</a>
+          <a href="clans.html">Кланы</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="chat.html">Мессенджер</a>
+          <a href="https://github.com/R2D27829/Farm-Client">GitHub</a>
+        </div>
+        <div class="fcol">
+          <h5>Документы и помощь</h5>
+          <a href="install.html">Установка и обновление</a>
+          <a href="faq.html">База знаний</a>
+          <a href="terms.html">Условия использования</a>
+          <a href="privacy.html">Конфиденциальность</a>
+          <a href="en.html">English</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Farm Client</span>
+        <span>Не связан с Mojang и Microsoft</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="fx-toggle" id="fx-toggle" title="Остановить или включить снег и фоновые эффекты" aria-label="Снег · пауза">
+    <svg class="ico ico-sm fx-ico-snow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+    <span id="fx-toggle-label">Снег · пауза</span>
+  </button>
+
+  <script src="app.js?v=30" defer></script>
+</body>
+</html>
