@@ -1,0 +1,42 @@
+# Farm Client
+
+> Farm Client is a Minecraft launcher and Fabric client mod with ready-made modpacks, FPS optimization, friends, clans, messenger, free emotes and cosmetics. Supports Minecraft 1.16.5, 1.21.4, 1.21.11, and 26.3.
+
+Current version: 1.39.0 (released 2026-12-30).
+
+## Key Facts
+- Website (RU): https://r2d27829.github.io/Farm-Client/
+- Website (EN): https://r2d27829.github.io/Farm-Client/en.html
+- GitHub Releases: https://github.com/R2D27829/Farm-Client/releases/tag/v1.39.0
+- Supported Minecraft versions: 1.16.5, 1.21.4, 1.21.11, 26.3 (Fabric)
+- Supported platforms (v1.39.0): Windows 10/11 (x64, ARM64), Windows 7/8/8.1 (Legacy x64), Linux (x86_64, arm64 AppImage). Android and macOS builds are also available on the versions page.
+- Pricing: The launcher is free. Emotes and cosmetics in the Wardrobe are free. Access to the Farm Client mod offers a 3-day trial and optional license plans (see buy.html).
+
+## Features
+- Clean OLED black interface with a switchable "New / Classic" accent theme, snow effect, and track-adaptive glass UI
+- Built-in mod management and ready-made performance profiles for weak, medium, and strong PCs
+- Accounts: Offline, Microsoft, Ely.by, plus optional Farm ID with Discord/Telegram/Google login
+- Social: friends list, clans, gallery of community themes/configs/modpacks, and built-in messenger
+- Built-in add-on modules included automatically for all 4 supported Minecraft versions
+
+## Important Pages
+- [Home (RU)](https://r2d27829.github.io/Farm-Client/): Main overview and automatic OS download button
+- [Home (EN)](https://r2d27829.github.io/Farm-Client/en.html): English overview and downloads
+- [Versions](https://r2d27829.github.io/Farm-Client/versions.html): All desktop and mobile releases
+- [Install Guide](https://r2d27829.github.io/Farm-Client/install.html): Step-by-step installation instructions
+- [FAQ](https://r2d27829.github.io/Farm-Client/faq.html): Frequently asked questions
+- [Plans](https://r2d27829.github.io/Farm-Client/buy.html): License options and pricing
+- [Gallery](https://r2d27829.github.io/Farm-Client/gallery.html): Themes, configs, and modpacks
+- [Clans](https://r2d27829.github.io/Farm-Client/clans.html): Player clans
+- [Emotes](https://r2d27829.github.io/Farm-Client/emotes.html): Free wardrobe emotes and cosmetics
+- [Privacy Policy (RU)](https://r2d27829.github.io/Farm-Client/privacy.html)
+- [Privacy Policy (EN)](https://r2d27829.github.io/Farm-Client/privacy-en.html)
+- [Terms (RU)](https://r2d27829.github.io/Farm-Client/terms.html)
+- [Terms (EN)](https://r2d27829.github.io/Farm-Client/terms-en.html)
+
+## Downloads (v1.39.0)
+- Windows x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-x64.exe
+- Windows ARM64: https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-arm64.exe
+- Windows 7/8/8.1 Legacy x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-x64_Legacy.exe
+- Linux x86_64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-1.39.0-Linux-x86_64.AppImage
+- Linux arm64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-1.39.0-Linux-arm64.AppImage
