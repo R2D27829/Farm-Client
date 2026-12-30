@@ -93,7 +93,6 @@
               <h5>Product</h5>
               <a href="versions.html">All downloads</a>
               <a href="buy.html">License & pricing</a>
-              <a href="farm-coins.html">Farm Coins</a>
               <a href="emotes.html">Emotes & cosmetics</a>
               <a href="install.html">Installation</a>
               <a href="minecraft-versions.html">MC versions & Java</a>
@@ -113,7 +112,6 @@
               <a href="faq.html">FAQ & help</a>
               <a href="support.html">Support</a>
               <a href="devices.html">My devices</a>
-              <a href="wallet.html">Wallet</a>
               <a href="terms-en.html">Terms of use</a>
               <a href="privacy-en.html">Privacy policy</a>
               <a href="${altHref}">Русский</a>
@@ -136,7 +134,6 @@
               <a href="index.html">Главная</a>
               <a href="versions.html">Все версии</a>
               <a href="buy.html">Тарифы и лицензия</a>
-              <a href="farm-coins.html">Farm Coins</a>
               <a href="emotes.html">Эмоции и косметика</a>
               <a href="install.html">Установка</a>
               <a href="minecraft-versions.html">Версии MC и Java</a>
@@ -156,7 +153,6 @@
               <a href="faq.html">База знаний</a>
               <a href="support.html">Поддержка</a>
               <a href="devices.html">Устройства</a>
-              <a href="wallet.html">Кошелёк</a>
               <a href="terms.html">Условия использования</a>
               <a href="privacy.html">Конфиденциальность</a>
               <a href="${altHref}">English</a>

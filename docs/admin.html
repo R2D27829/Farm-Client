@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="legal-links.css?v=1"><link rel="stylesheet" href="site-theme.css?v=1380-design2">  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="oled-theme.css?v=30">
 </head><body class="site-inner">
-  <script src="oled-shell.js?v=30"></script>
+  <script src="oled-shell.js?v=31"></script>
 <main class="wrap" style="max-width:1000px">
   <h1>🛡️ Админ-панель</h1>
   <p class="muted small" id="adm-who">Проверка доступа…</p>
@@ -21,7 +21,7 @@ FC.nav('account');
   who.innerHTML = `Вошёл как <b>${FC.esc(me.name)}</b> · ${me.role==='developer'?'🛠️ Разработчик':'Администратор'} · то же самое есть в лаунчере: Настройки → Админ-панель`;
   const root = document.getElementById('adm-root'); root.classList.remove('hidden');
   FarmAdmin.mount(root, (m, p, body) => FC.api(m, p, body === undefined ? {} : { body }), { toast: FC.toast, tab: (location.hash.slice(1) || 'keys') });
-  if(me.id==='u_R2D27829'&&me.role==='developer'){const tools=document.createElement('div');tools.className='row';tools.style.margin='20px 0';const a=document.createElement('a');a.className='btn gold';a.href='coin-admin.html';a.textContent='Farm Coins · выдача и управление';tools.append(a);root.before(tools);}
+
 })();
 </script>
 <script src="cookie-notice.js?v=2" defer></script>
