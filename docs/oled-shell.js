@@ -588,7 +588,6 @@
         ['подтверждена', 'verified'],
         ['Добавить почту или изменить пароль', 'Add email or change password'],
         ['мой профиль', 'my profile'],
-        ['клан', 'clan'],
         ['Лицензия', 'License'],
         ['админская', 'admin'],
         ['бессрочно', 'lifetime'],
@@ -599,20 +598,19 @@
         ['Пригласи друга', 'Invite a friend'],
         ['Публикации в галерее', 'Gallery publications'],
         ['Пока ничего не опубликовано.', 'Nothing published yet.'],
+        ['Пока ничего.', 'Nothing yet.'],
         ['часов в игре', 'hours in game'],
         ['публикаций', 'publications'],
         ['лайков', 'likes'],
         ['приглашено друзей', 'friends invited'],
         ['с нами с', 'member since'],
         ['В лаунчере', 'In launcher'],
-        ['лидер', 'leader'],
         ['Написать', 'Message'],
         ['Найти', 'Search'],
         ['По приглашению', 'Invite only'],
         ['Открытый', 'Open'],
         ['Закрытый', 'Closed'],
         ['Ты: Лидер', 'You: Leader'],
-        ['Лидер', 'Leader'],
         ['Участники', 'Members'],
         ['Трофеи', 'Trophies'],
         ['Скачать', 'Download'],
@@ -646,50 +644,57 @@
       let trInFlight = false;
       let trQueued = false;
 
+      const translateOneEn = async (src) => {
+        if (!src || trCache['en|' + src]) return;
+        try {
+          const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q=${encodeURIComponent(src)}`);
+          if (!r.ok) return;
+          const data = await r.json();
+          const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('').trim() : '';
+          if (out) trCache['en|' + src] = out;
+        } catch {}
+      };
+
       const fetchEnTranslations = async (texts) => {
         const missing = [...new Set(texts.filter((t) => t && !trCache['en|' + t]))];
         if (!missing.length) return;
-        const SEP = '\n⟦FC⟧\n';
+        const SEP = '\n#####\n';
         let chunk = [];
         let chunkLen = 0;
         const chunks = [];
         for (const t of missing) {
-          if (chunkLen + t.length + SEP.length > 1400 && chunk.length) {
+          const clean = t.replace(/\s*\n+\s*/g, ' ');
+          if (chunkLen + clean.length + SEP.length > 1400 && chunk.length) {
             chunks.push(chunk);
             chunk = [];
             chunkLen = 0;
           }
-          chunk.push(t);
-          chunkLen += t.length + SEP.length;
+          chunk.push({ orig: t, clean });
+          chunkLen += clean.length + SEP.length;
         }
         if (chunk.length) chunks.push(chunk);
-        for (const batch of chunks) {
-          const joined = batch.join(SEP);
+        await Promise.all(chunks.map(async (batch) => {
+          const joined = batch.map((x) => x.clean).join(SEP);
           try {
             const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q=${encodeURIComponent(joined)}`);
-            if (!r.ok) continue;
-            const data = await r.json();
-            const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('') : '';
-            const parts = out.split(/\s*⟦\s*FC\s*⟧\s*/);
-            if (parts.length === batch.length) {
-              batch.forEach((src, i) => {
-                const v = (parts[i] || '').trim();
-                if (v) trCache['en|' + src] = v;
-              });
-              saveTrCache();
-              continue;
+            if (r.ok) {
+              const data = await r.json();
+              const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('') : '';
+              const parts = out.split(/\s*#{3,}\s*/);
+              if (parts.length === batch.length) {
+                batch.forEach((x, i) => {
+                  const v = (parts[i] || '').trim();
+                  if (v) trCache['en|' + x.orig] = v;
+                });
+                return;
+              }
             }
           } catch {}
-          for (const src of batch) {
-            try {
-              const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q=${encodeURIComponent(src)}`);
-              if (!r.ok) continue;
-              const data = await r.json();
-              const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('').trim() : '';
-              if (out) { trCache['en|' + src] = out; saveTrCache(); }
-            } catch {}
+          for (let i = 0; i < batch.length; i += 8) {
+            await Promise.all(batch.slice(i, i + 8).map((x) => translateOneEn(x.orig)));
           }
-        }
+        }));
+        saveTrCache();
       };
 
       const applyEn = async () => {
