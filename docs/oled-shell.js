@@ -128,7 +128,7 @@
               <a href="devices.html">My devices</a>
               <a href="terms-en.html">Terms of use</a>
               <a href="privacy-en.html">Privacy policy</a>
-              <a href="${altHref}">Русский</a>
+              <a href="${langToggleHref}">Русский</a>
             </div>
           </div>
           <div class="footer-bottom">
@@ -169,7 +169,7 @@
               <a href="devices.html">Устройства</a>
               <a href="terms.html">Условия использования</a>
               <a href="privacy.html">Конфиденциальность</a>
-              <a href="${altHref}">English</a>
+              <a href="${langToggleHref}">English</a>
             </div>
           </div>
           <div class="footer-bottom">
@@ -497,6 +497,25 @@
       const DICT = [
         ['Как в Clash Royale: лидер, соруководители, старейшины, общий чат, приглашения в мир и трофеи за часы в игре. То же самое — в лаунчере: Друзья → Клан.', 'Like Clash Royale: leader, co-leaders, elders, shared chat, world invites, and playtime trophies. Also available in the launcher: Friends → Clan.'],
         ['Те же чаты, что во вкладке «Друзья → Мессенджер» лаунчера: пиши по @нику Discord или Minecraft. Сообщения шифруются и идут через ntfy.sh, офлайн хранятся до 12 ч.', 'Same chats as Friends → Messenger in the launcher: message by @Discord or Minecraft username. Messages are encrypted via ntfy.sh and cached offline up to 12h.'],
+        ['Актуальные и архивные выпуски для каждой системы. Выбирай нужную архитектуру; предварительные сборки отмечены отдельно.', 'Current and archived releases for each system. Pick your architecture; preview builds are marked separately.'],
+        ['Все версии Farm Client', 'All Farm Client Versions'],
+        ['Опубликованный выпуск', 'Published release'],
+        ['Описание релиза', 'Release notes'],
+        ['установщик EXE', 'EXE installer'],
+        ['устаревшая платформа', 'legacy platform'],
+        ['Показывать предварительные', 'Show previews'],
+        ['Все системы', 'All systems'],
+        ['Версия или файл', 'Version or file'],
+        ['Система', 'System'],
+        ['Сообщение клану...', 'Message clan...'],
+        ['Сообщение клану…', 'Message clan…'],
+        ['Пока никто не откликнулся', 'No one has responded yet'],
+        ['Просит помощи:', 'Requests help:'],
+        ['Голосовое', 'Voice message'],
+        ['События', 'Events'],
+        ['Заявки', 'Requests'],
+        ['Настройки', 'Settings'],
+        ['Чат', 'Chat'],
         ['Впиши @ник друга сверху.', 'Enter a friend\'s @username above.'],
         ['Выбери чат слева', 'Select a chat on the left'],
         ['Переподключить', 'Reconnect'],
