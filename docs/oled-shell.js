@@ -499,9 +499,40 @@
         ['Те же чаты, что во вкладке «Друзья → Мессенджер» лаунчера: пиши по @нику Discord или Minecraft. Сообщения шифруются и идут через ntfy.sh, офлайн хранятся до 12 ч.', 'Same chats as Friends → Messenger in the launcher: message by @Discord or Minecraft username. Messages are encrypted via ntfy.sh and cached offline up to 12h.'],
         ['Актуальные и архивные выпуски для каждой системы. Выбирай нужную архитектуру; предварительные сборки отмечены отдельно.', 'Current and archived releases for each system. Pick your architecture; preview builds are marked separately.'],
         ['Темы лаунчера, конфиги мода и сборки от игроков. «Открыть в лаунчере» сразу ставит выбранное.', 'Launcher themes, mod configs, and community modpacks. "Open in launcher" applies your choice right away.'],
+        ['Кислотно-зелёный неон на чёрном. Для ночных каток.', 'Acid-green neon on black. Built for night sessions.'],
+        ['Нежно-розовая тема с тёплой тёмной подложкой.', 'Soft pink theme with a warm dark base.'],
+        ['Лава и тёмный камень — огненная тема.', 'Lava and dark stone — a fiery theme.'],
         ['Поиск по названию или автору...', 'Search by name or author...'],
         ['Поиск по названию или автору…', 'Search by name or author…'],
         ['Открыть в лаунчере', 'Open in launcher'],
+        ['Ник, Farm ID или ID ключа', 'Nick, Farm ID or key ID'],
+        ['то же самое есть в лаунчере:', 'also available in the launcher:'],
+        ['Вошёл как', 'Signed in as'],
+        ['Разработчик', 'Developer'],
+        ['Админ-панель', 'Admin Panel'],
+        ['Статистика', 'Stats'],
+        ['Промокоды', 'Promo codes'],
+        ['Чат админов', 'Admin chat'],
+        ['Ключи', 'Keys'],
+        ['Коды', 'Codes'],
+        ['Заказы', 'Orders'],
+        ['Новости', 'News'],
+        ['Опросы', 'Polls'],
+        ['Галочки', 'Badges'],
+        ['Журнал', 'Audit log'],
+        ['Выдать ключ', 'Give key'],
+        ['Отозвать ключ', 'Revoke key'],
+        ['Сделать админом', 'Make admin'],
+        ['Забанить', 'Ban'],
+        ['Найти', 'Find'],
+        ['Неон', 'Neon'],
+        ['Сакура', 'Sakura'],
+        ['Незер', 'Nether'],
+        ['Энд', 'End'],
+        ['Редстоун', 'Redstone'],
+        ['Глубина', 'Deep Dark'],
+        ['тема', 'theme'],
+        ['КБ', 'KB'],
         ['Все версии Farm Client', 'All Farm Client Versions'],
         ['Опубликованный выпуск', 'Published release'],
         ['Описание релиза', 'Release notes'],
@@ -612,6 +643,66 @@
         clearTimeout(tmr);
         tmr = setTimeout(applyEn, 80);
       }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    // --- Gallery auto-translate toggle for official & custom themes ---
+    if (file === 'gallery.html') {
+      const sortEl = document.getElementById('sort') || document.querySelector('main select');
+      const bar = sortEl?.parentElement;
+      if (bar && !document.getElementById('fc-gal-tr-btn')) {
+        let autoTr = false;
+        try {
+          const s = localStorage.getItem('fc_gallery_autotranslate');
+          autoTr = s ? s === 'on' : isEn;
+        } catch { autoTr = isEn; }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'fc-gal-tr-btn';
+        btn.className = 'btn btn-sm';
+        btn.style.cssText = 'height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;';
+        const syncBtn = () => {
+          btn.setAttribute('aria-pressed', String(autoTr));
+          btn.textContent = isEn
+            ? (autoTr ? 'Auto-translate: ON' : 'Auto-translate: OFF')
+            : (autoTr ? 'Автоперевод: ВКЛ' : 'Автоперевод: ВЫКЛ');
+        };
+        const trCache = (() => { try { return JSON.parse(localStorage.getItem('fc_tr_cache_v1') || '{}'); } catch { return {}; } })();
+        const saveCache = () => { try { localStorage.setItem('fc_tr_cache_v1', JSON.stringify(trCache)); } catch {} };
+        const translateCards = async () => {
+          if (!autoTr) return;
+          const tl = isEn ? 'en' : 'ru';
+          const nodes = [...document.querySelectorAll('#grid h3, #grid p, .card h3, .card p')];
+          for (const el of nodes) {
+            if (el.dataset.fcTrDone === tl) continue;
+            const orig = el.dataset.fcOrig || el.textContent.trim();
+            if (!orig || orig.length > 300) continue;
+            const needs = tl === 'en' ? /[А-Яа-яЁё]/.test(orig) : /[A-Za-z]{3,}/.test(orig);
+            if (!needs) continue;
+            el.dataset.fcOrig = orig;
+            const ck = tl + '|' + orig;
+            if (trCache[ck]) { el.textContent = trCache[ck]; el.dataset.fcTrDone = tl; continue; }
+            try {
+              const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(orig)}`);
+              if (!r.ok) continue;
+              const data = await r.json();
+              const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('').trim() : '';
+              if (out) { trCache[ck] = out; el.textContent = out; el.dataset.fcTrDone = tl; saveCache(); }
+            } catch {}
+          }
+        };
+        btn.onclick = () => {
+          autoTr = !autoTr;
+          try { localStorage.setItem('fc_gallery_autotranslate', autoTr ? 'on' : 'off'); } catch {}
+          syncBtn();
+          if (autoTr) translateCards();
+          else document.querySelectorAll('[data-fc-orig]').forEach((el) => { el.textContent = el.dataset.fcOrig; delete el.dataset.fcTrDone; });
+        };
+        syncBtn();
+        bar.append(btn);
+        let gt = 0;
+        new MutationObserver(() => { clearTimeout(gt); gt = setTimeout(translateCards, 120); }).observe(document.body, { childList: true, subtree: true });
+        if (autoTr) setTimeout(translateCards, 300);
+      }
     }
   }
 

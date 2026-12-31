@@ -249,7 +249,11 @@
           run(() => call('POST', '/api/admin/user', { userId: b.dataset.set, [f]: f === 'role' ? v : v === '1' }), 'Готово').then(list);
         }));
       }
-      $('go').onclick = list; $('q').onkeydown = (e) => e.key === 'Enter' && list(); list();
+      let qTmr = 0;
+      $('go').onclick = list;
+      $('q').onkeydown = (e) => e.key === 'Enter' && list();
+      $('q').oninput = () => { clearTimeout(qTmr); qTmr = setTimeout(list, 260); };
+      list();
     };
 
     // ---------- тарифы магазина ----------
