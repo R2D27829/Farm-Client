@@ -2,6 +2,7 @@
   'use strict';
 
   const API = 'https://farmclient-api.farmclient.workers.dev';
+  const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
@@ -297,7 +298,7 @@
     return '';
   }
   function fmtMb(bytes) {
-    return Math.round((Number(bytes) || 0) / 1048576) + ' МБ';
+    return Math.round((Number(bytes) || 0) / 1048576) + (IS_EN ? ' MB' : ' МБ');
   }
   function allowedUrl(u) {
     try {
@@ -348,8 +349,8 @@
 
     if (os === 'ios') {
       btn.href = '#downloads';
-      lbl.textContent = 'Выбрать систему';
-      if (meta) meta.textContent = 'iOS не поддерживается · Windows · macOS · Linux · Android';
+      lbl.textContent = IS_EN ? 'Choose platform' : 'Выбрать систему';
+      if (meta) meta.textContent = IS_EN ? 'iOS not supported · Windows · macOS · Linux · Android' : 'iOS не поддерживается · Windows · macOS · Linux · Android';
       return;
     }
 
@@ -357,7 +358,7 @@
       const a = pick(byOs('android'));
       if (a) {
         btn.href = a.url;
-        lbl.textContent = 'Скачать для Android';
+        lbl.textContent = IS_EN ? 'Download for Android' : 'Скачать для Android';
         if (meta) meta.textContent = `Farm Client v${a.ver} · APK · ${fmtMb(a.size)}`;
         return;
       }
@@ -367,7 +368,7 @@
       const a = pick(byOs('linux'));
       if (a) {
         btn.href = a.url;
-        lbl.textContent = `Скачать для Linux${a.arch ? ' ' + a.arch : ''}`;
+        lbl.textContent = (IS_EN ? 'Download for Linux' : 'Скачать для Linux') + (a.arch ? ' ' + a.arch : '');
         if (meta) meta.textContent = `Farm Client v${a.ver} · AppImage · ${a.arch || 'Linux'} · ${fmtMb(a.size)}`;
         return;
       }
@@ -380,14 +381,14 @@
         const a = macList.find((x) => x.ver === latestVer && x.arch === arch);
         if (a) {
           btn.href = a.url;
-          lbl.textContent = `Скачать для macOS (${arch === 'ARM64' ? 'Apple Silicon' : 'Intel'})`;
+          lbl.textContent = (IS_EN ? 'Download for macOS' : 'Скачать для macOS') + ` (${arch === 'ARM64' ? 'Apple Silicon' : 'Intel'})`;
           if (meta) meta.textContent = `Farm Client v${a.ver} · DMG · ${arch} · ${fmtMb(a.size)}`;
           return;
         }
       }
       btn.href = '#downloads';
-      lbl.textContent = 'Выбрать сборку macOS';
-      if (meta) meta.textContent = macList.length ? `Farm Client v${macList[0].ver} · Intel x64 и Apple Silicon ARM64` : 'Windows · macOS · Linux · Android';
+      lbl.textContent = IS_EN ? 'Choose macOS build' : 'Выбрать сборку macOS';
+      if (meta) meta.textContent = macList.length ? `Farm Client v${macList[0].ver} · Intel x64 ${IS_EN ? 'and' : 'и'} Apple Silicon ARM64` : 'Windows · macOS · Linux · Android';
       return;
     }
 
@@ -400,11 +401,9 @@
     const a = pick(winPool.length ? winPool : winAll);
     if (a) {
       btn.href = a.url;
-      lbl.textContent = `Установить для Windows${a.arch ? ' ' + a.arch : ''}`;
+      lbl.textContent = (IS_EN ? 'Download for Windows' : 'Установить для Windows') + (a.arch ? ' ' + a.arch : '');
       if (meta) {
-        meta.textContent = latestWinVer === '1.38.0' && a.ver !== '1.38.0'
-          ? `Новый ПК: база ${a.ver} · ${a.arch || 'x64'} · обновление 1.38.0 — ниже`
-          : `Farm Client v${a.ver} · ${a.arch || 'x64'} · ${fmtMb(a.size)}`;
+        meta.textContent = `Farm Client v${a.ver} · ${a.arch || 'x64'} · ${fmtMb(a.size)}`;
       }
     }
   }
@@ -461,9 +460,9 @@
 
       const desc = document.createElement('p');
       desc.className = 'dl-meta';
-      desc.textContent = meta.key === 'windows' && latestVer === '1.38.0'
-        ? 'Обновление поверх 1.37.1. Для нового ПК ниже есть база 1.37.1.'
-        : (latest.length ? 'Актуальная сборка · ' + fmtMb(latest[0].size) : 'Сборка пока не опубликована');
+      desc.textContent = latest.length
+        ? (IS_EN ? 'Latest build · ' : 'Актуальная сборка · ') + fmtMb(latest[0].size)
+        : (IS_EN ? 'Build not published yet' : 'Сборка пока не опубликована');
 
       const actions = document.createElement('div');
       actions.className = 'dl-actions';
@@ -471,7 +470,7 @@
         const a = document.createElement('a');
         a.className = 'btn btn-sm' + (meta.key === 'windows' && item.arch === 'x64' && !/legacy/i.test(item.name) ? ' btn-primary' : '');
         a.href = item.url;
-        const lbl = (/legacy/i.test(item.name) ? 'Legacy ' : '') + (item.arch || meta.label) + ' · ' + (meta.key === 'windows' && latestVer === '1.38.0' ? 'Обновить' : 'Скачать');
+        const lbl = (/legacy/i.test(item.name) ? 'Legacy ' : '') + (item.arch || meta.label) + ' · ' + (IS_EN ? 'Download' : 'Скачать');
         const sp1 = document.createElement('span');
         sp1.textContent = lbl;
         const sp2 = document.createElement('span');
@@ -621,7 +620,7 @@
   function applyFxState(persist = false) {
     document.documentElement.dataset.fx = fxEnabled ? 'on' : 'off';
     if (fxLabel) {
-      const txt = fxEnabled ? 'Снег · пауза' : 'Снег · вкл';
+      const txt = fxEnabled ? (IS_EN ? 'Snow · pause' : 'Снег · пауза') : (IS_EN ? 'Snow · on' : 'Снег · вкл');
       fxLabel.textContent = txt;
       if (fxToggle) fxToggle.setAttribute('aria-label', txt);
     }

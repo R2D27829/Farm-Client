@@ -4,25 +4,38 @@
 (() => {
   'use strict';
 
-  const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const params = new URLSearchParams(location.search);
+  const qLang = (params.get('lang') || '').toLowerCase();
+  if (qLang === 'en' || qLang === 'ru') {
+    try { localStorage.setItem('fc_site_lang', qLang); } catch {}
+  }
+  const nativeEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  let savedLang = '';
+  try { savedLang = localStorage.getItem('fc_site_lang') || ''; } catch {}
+  const isEn = nativeEn || qLang === 'en' || (qLang !== 'ru' && savedLang === 'en');
+  if (isEn) document.documentElement.lang = 'en';
+
   const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const home = isEn ? 'en.html' : 'index.html';
-  const altHref = file.includes('privacy')
-    ? (isEn ? 'privacy.html' : 'privacy-en.html')
+  const langToggleHref = file.includes('privacy')
+    ? (isEn ? 'privacy.html?lang=ru' : 'privacy-en.html')
     : file.includes('terms')
-      ? (isEn ? 'terms.html' : 'terms-en.html')
-      : (isEn ? 'index.html' : 'en.html');
+      ? (isEn ? 'terms.html?lang=ru' : 'terms-en.html')
+      : (file === 'en.html' || file === 'index.html' || !file)
+        ? (isEn ? 'index.html?lang=ru' : 'en.html')
+        : `${file}?lang=${isEn ? 'ru' : 'en'}`;
 
+  const qEn = isEn ? '?lang=en' : '';
   const NAV_ITEMS = isEn
     ? [
         ['en.html', 'Home'],
-        ['clans.html', 'Clans'],
-        ['gallery.html', 'Gallery'],
-        ['versions.html', 'Versions'],
-        ['chat.html', 'Chat'],
-        ['faq.html', 'FAQ'],
-        ['buy.html', 'Pricing'],
-        ['privacy-en.html', 'Privacy'],
+        ['clans.html?lang=en', 'Clans'],
+        ['gallery.html?lang=en', 'Gallery'],
+        ['versions.html?lang=en', 'Versions'],
+        ['chat.html?lang=en', 'Chat'],
+        ['faq.html?lang=en', 'FAQ'],
+        ['buy.html?lang=en', 'Pricing'],
+        ['u.html?lang=en', 'Players'],
       ]
     : [
         ['index.html', 'Главная'],
@@ -62,12 +75,13 @@
           <ul id="site-menu" class="site-menu">${linksHtml}</ul>
         </nav>
         <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" id="oled-lang-btn" href="${langToggleHref}" title="${isEn ? 'Русская версия' : 'English version'}">${isEn ? 'RU' : 'EN'}</a>
           <div class="ui-switch" role="group" aria-label="${isEn ? 'UI accent' : 'Акцент интерфейса'}">
             <button type="button" data-ui="new" aria-pressed="true">${isEn ? 'New' : 'Новый'}</button>
-            <button type="button" data-ui="classic" aria-pressed="false">${isEn ? 'Gold' : 'Классика'}</button>
+            <button type="button" data-ui="classic" aria-pressed="false">${isEn ? 'Classic' : 'Классика'}</button>
           </div>
-          <a class="btn btn-ghost btn-sm" href="account.html">${isEn ? 'Account' : 'Кабинет'}</a>
-          <a class="btn btn-primary btn-sm" href="${isEn ? 'versions.html' : 'versions.html'}">${isEn ? 'Download' : 'Скачать'}</a>
+          <a class="btn btn-ghost btn-sm" href="account.html${qEn}">${isEn ? 'Account' : 'Кабинет'}</a>
+          <a class="btn btn-primary btn-sm" href="versions.html${qEn}">${isEn ? 'Download' : 'Скачать'}</a>
         </div>
       </div>
     `;
@@ -478,6 +492,65 @@
     }
 
     applyFx(false);
+
+    if (isEn && !nativeEn) {
+      const DICT = [
+        ['Все версии', 'All versions'],
+        ['Скачать Farm Client', 'Download Farm Client'],
+        ['Тарифы и лицензия', 'Pricing & License'],
+        ['Тарифы', 'Pricing'],
+        ['Частые вопросы', 'Frequently Asked Questions'],
+        ['Установка и обновление', 'Installation & Updates'],
+        ['Поддержка', 'Support'],
+        ['Галерея тем и сборок', 'Themes & Modpacks Gallery'],
+        ['Галерея', 'Gallery'],
+        ['Кланы', 'Clans'],
+        ['Мессенджер', 'Messenger'],
+        ['Игроки', 'Players'],
+        ['Личный кабинет', 'Account'],
+        ['Кабинет', 'Account'],
+        ['Эмоции и косметика', 'Emotes & Cosmetics'],
+        ['Игра с друзьями', 'Play with Friends'],
+        ['Версии Minecraft и Java', 'Minecraft Versions & Java'],
+        ['Мои устройства', 'My Devices'],
+        ['Сообщество', 'Community'],
+        ['Скачать', 'Download'],
+        ['Обновить', 'Update'],
+        ['Назад', 'Back'],
+        ['Открыть', 'Open'],
+        ['Войти', 'Sign in'],
+        ['Выйти', 'Sign out'],
+        ['Отправить', 'Send'],
+        ['Создать', 'Create'],
+        ['Сохранить', 'Save'],
+        ['Удалить', 'Delete'],
+        ['Навсегда', 'Lifetime'],
+        ['30 дней', '30 days'],
+        ['Пробный период', 'Free trial'],
+        ['Бесплатно', 'Free'],
+        ['Купить на FunPay', 'Buy on FunPay'],
+        ['Главная', 'Home'],
+      ];
+      const map = new Map(DICT);
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walk.nextNode())) {
+        const p = node.parentElement;
+        if (!p || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName) || p.closest('#site-header, #fc-oled-footer')) continue;
+        const raw = node.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        if (map.has(trimmed)) {
+          node.nodeValue = raw.replace(trimmed, map.get(trimmed));
+        }
+      }
+      document.querySelectorAll('main a[href$=".html"]').forEach((a) => {
+        const h = a.getAttribute('href');
+        if (h && !/^(https?:|mailto:|#)/i.test(h) && !/(-en|en)\.html$/i.test(h)) {
+          a.setAttribute('href', h + '?lang=en');
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
