@@ -495,6 +495,8 @@
 
     if (isEn && !nativeEn) {
       const DICT = [
+        ['Как в Clash Royale: лидер, соруководители, старейшины, общий чат, приглашения в мир и трофеи за часы в игре. То же самое — в лаунчере: Друзья → Клан.', 'Like Clash Royale: leader, co-leaders, elders, shared chat, world invites, and playtime trophies. Also available in the launcher: Friends → Clan.'],
+        ['Все версии и сборки', 'All versions & builds'],
         ['Все версии', 'All versions'],
         ['Скачать Farm Client', 'Download Farm Client'],
         ['Тарифы и лицензия', 'Pricing & License'],
@@ -514,6 +516,13 @@
         ['Версии Minecraft и Java', 'Minecraft Versions & Java'],
         ['Мои устройства', 'My Devices'],
         ['Сообщество', 'Community'],
+        ['По приглашению', 'Invite only'],
+        ['Открытый', 'Open'],
+        ['Закрытый', 'Closed'],
+        ['Ты: Лидер', 'You: Leader'],
+        ['Лидер', 'Leader'],
+        ['Участники', 'Members'],
+        ['Трофеи', 'Trophies'],
         ['Скачать', 'Download'],
         ['Обновить', 'Update'],
         ['Назад', 'Back'],
@@ -531,25 +540,36 @@
         ['Купить на FunPay', 'Buy on FunPay'],
         ['Главная', 'Home'],
       ];
-      const map = new Map(DICT);
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walk.nextNode())) {
-        const p = node.parentElement;
-        if (!p || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName) || p.closest('#site-header, #fc-oled-footer')) continue;
-        const raw = node.nodeValue;
-        const trimmed = raw.trim();
-        if (!trimmed) continue;
-        if (map.has(trimmed)) {
-          node.nodeValue = raw.replace(trimmed, map.get(trimmed));
+      const applyEn = () => {
+        for (const [ru, en] of DICT) {
+          if (document.title.includes(ru)) document.title = document.title.replaceAll(ru, en);
         }
-      }
-      document.querySelectorAll('main a[href$=".html"]').forEach((a) => {
-        const h = a.getAttribute('href');
-        if (h && !/^(https?:|mailto:|#)/i.test(h) && !/(-en|en)\.html$/i.test(h)) {
-          a.setAttribute('href', h + '?lang=en');
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walk.nextNode())) {
+          const p = node.parentElement;
+          if (!p || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName) || p.closest('#site-header, #fc-oled-footer')) continue;
+          let txt = node.nodeValue;
+          if (!/[А-Яа-яЁё]/.test(txt)) continue;
+          let next = txt;
+          for (const [ru, en] of DICT) {
+            if (next.includes(ru)) next = next.replaceAll(ru, en);
+          }
+          if (next !== txt) node.nodeValue = next;
         }
-      });
+        document.querySelectorAll('main a[href$=".html"]').forEach((a) => {
+          const h = a.getAttribute('href');
+          if (h && !/^(https?:|mailto:|#)/i.test(h) && !/(-en|en)\.html$/i.test(h)) {
+            a.setAttribute('href', h + '?lang=en');
+          }
+        });
+      };
+      applyEn();
+      let tmr = 0;
+      new MutationObserver(() => {
+        clearTimeout(tmr);
+        tmr = setTimeout(applyEn, 80);
+      }).observe(document.body, { childList: true, subtree: true });
     }
   }
 
