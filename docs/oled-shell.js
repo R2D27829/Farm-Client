@@ -583,6 +583,31 @@
         ['Версии Minecraft и Java', 'Minecraft Versions & Java'],
         ['Мои устройства', 'My Devices'],
         ['Сообщество', 'Community'],
+        ['Почта и пароль', 'Email & Password'],
+        ['Вход по почте:', 'Email sign-in:'],
+        ['подтверждена', 'verified'],
+        ['Добавить почту или изменить пароль', 'Add email or change password'],
+        ['мой профиль', 'my profile'],
+        ['клан', 'clan'],
+        ['Лицензия', 'License'],
+        ['админская', 'admin'],
+        ['бессрочно', 'lifetime'],
+        ['активна', 'active'],
+        ['Приложение Farm Client', 'Farm Client App'],
+        ['Sign in в приложении', 'Sign in to the app'],
+        ['Получить код', 'Get code'],
+        ['Пригласи друга', 'Invite a friend'],
+        ['Публикации в галерее', 'Gallery publications'],
+        ['Пока ничего не опубликовано.', 'Nothing published yet.'],
+        ['часов в игре', 'hours in game'],
+        ['публикаций', 'publications'],
+        ['лайков', 'likes'],
+        ['приглашено друзей', 'friends invited'],
+        ['с нами с', 'member since'],
+        ['В лаунчере', 'In launcher'],
+        ['лидер', 'leader'],
+        ['Написать', 'Message'],
+        ['Найти', 'Search'],
         ['По приглашению', 'Invite only'],
         ['Открытый', 'Open'],
         ['Закрытый', 'Closed'],
@@ -607,21 +632,90 @@
         ['Купить на FunPay', 'Buy on FunPay'],
         ['Главная', 'Home'],
       ];
-      const applyEn = () => {
+      const trCache = (() => { try { return JSON.parse(localStorage.getItem('fc_tr_cache_v1') || '{}'); } catch { return {}; } })();
+      const saveTrCache = () => {
+        try {
+          const keys = Object.keys(trCache);
+          if (keys.length > 800) {
+            for (const k of keys.slice(0, keys.length - 600)) delete trCache[k];
+          }
+          localStorage.setItem('fc_tr_cache_v1', JSON.stringify(trCache));
+        } catch {}
+      };
+      const doneTextNodes = new WeakSet();
+      let trInFlight = false;
+      let trQueued = false;
+
+      const fetchEnTranslations = async (texts) => {
+        const missing = [...new Set(texts.filter((t) => t && !trCache['en|' + t]))];
+        if (!missing.length) return;
+        const SEP = '\n⟦FC⟧\n';
+        let chunk = [];
+        let chunkLen = 0;
+        const chunks = [];
+        for (const t of missing) {
+          if (chunkLen + t.length + SEP.length > 1400 && chunk.length) {
+            chunks.push(chunk);
+            chunk = [];
+            chunkLen = 0;
+          }
+          chunk.push(t);
+          chunkLen += t.length + SEP.length;
+        }
+        if (chunk.length) chunks.push(chunk);
+        for (const batch of chunks) {
+          const joined = batch.join(SEP);
+          try {
+            const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q=${encodeURIComponent(joined)}`);
+            if (!r.ok) continue;
+            const data = await r.json();
+            const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('') : '';
+            const parts = out.split(/\s*⟦\s*FC\s*⟧\s*/);
+            if (parts.length === batch.length) {
+              batch.forEach((src, i) => {
+                const v = (parts[i] || '').trim();
+                if (v) trCache['en|' + src] = v;
+              });
+              saveTrCache();
+              continue;
+            }
+          } catch {}
+          for (const src of batch) {
+            try {
+              const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q=${encodeURIComponent(src)}`);
+              if (!r.ok) continue;
+              const data = await r.json();
+              const out = Array.isArray(data?.[0]) ? data[0].map((x) => x?.[0] || '').join('').trim() : '';
+              if (out) { trCache['en|' + src] = out; saveTrCache(); }
+            } catch {}
+          }
+        }
+      };
+
+      const applyEn = async () => {
         for (const [ru, en] of DICT) {
           if (document.title.includes(ru)) document.title = document.title.replaceAll(ru, en);
         }
+        const pendingPh = [];
         document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
-          const ph = el.getAttribute('placeholder') || '';
+          let ph = el.getAttribute('placeholder') || '';
           for (const [ru, en] of DICT) {
-            if (ph.includes(ru)) el.setAttribute('placeholder', ph.replaceAll(ru, en));
+            if (ph.includes(ru)) ph = ph.replaceAll(ru, en);
+          }
+          el.setAttribute('placeholder', ph);
+          if (/[А-Яа-яЁё]/.test(ph)) {
+            const cached = trCache['en|' + ph.trim()];
+            if (cached) el.setAttribute('placeholder', cached);
+            else if (ph.trim().length <= 200) pendingPh.push({ el, src: ph.trim() });
           }
         });
+        const pendingNodes = [];
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walk.nextNode())) {
+          if (doneTextNodes.has(node)) continue;
           const p = node.parentElement;
-          if (!p || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName) || p.closest('#site-header, #fc-oled-footer')) continue;
+          if (!p || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName) || p.closest('#site-header, #fc-oled-footer, [data-no-tr]')) continue;
           let txt = node.nodeValue;
           if (!/[А-Яа-яЁё]/.test(txt)) continue;
           let next = txt;
@@ -629,6 +723,23 @@
             if (next.includes(ru)) next = next.replaceAll(ru, en);
           }
           if (next !== txt) node.nodeValue = next;
+          const trimmed = next.trim();
+          if (/[А-Яа-яЁё]/.test(trimmed) && trimmed.length <= 800) {
+            const cached = trCache['en|' + trimmed];
+            if (cached) {
+              node.nodeValue = next.replace(trimmed, cached);
+              doneTextNodes.add(node);
+            } else {
+              pendingNodes.push({ node, next, trimmed });
+            }
+          } else {
+            doneTextNodes.add(node);
+          }
+        }
+        if (/[А-Яа-яЁё]/.test(document.title) && document.title.trim().length <= 200) {
+          const dt = document.title.trim();
+          if (trCache['en|' + dt]) document.title = trCache['en|' + dt];
+          else pendingPh.push({ el: null, src: dt, isTitle: true });
         }
         document.querySelectorAll('main a[href$=".html"]').forEach((a) => {
           const h = a.getAttribute('href');
@@ -636,12 +747,37 @@
             a.setAttribute('href', h + '?lang=en');
           }
         });
+        if (!pendingNodes.length && !pendingPh.length) return;
+        if (trInFlight) { trQueued = true; return; }
+        trInFlight = true;
+        try {
+          await fetchEnTranslations([
+            ...pendingPh.map((x) => x.src),
+            ...pendingNodes.map((x) => x.trimmed),
+          ]);
+          for (const item of pendingPh) {
+            const tr = trCache['en|' + item.src];
+            if (!tr) continue;
+            if (item.isTitle) document.title = tr;
+            else if (item.el) item.el.setAttribute('placeholder', tr);
+          }
+          for (const item of pendingNodes) {
+            const tr = trCache['en|' + item.trimmed];
+            if (tr && item.node.nodeValue === item.next) {
+              item.node.nodeValue = item.next.replace(item.trimmed, tr);
+              doneTextNodes.add(item.node);
+            }
+          }
+        } finally {
+          trInFlight = false;
+          if (trQueued) { trQueued = false; setTimeout(applyEn, 120); }
+        }
       };
       applyEn();
       let tmr = 0;
       new MutationObserver(() => {
         clearTimeout(tmr);
-        tmr = setTimeout(applyEn, 80);
+        tmr = setTimeout(applyEn, 120);
       }).observe(document.body, { childList: true, subtree: true });
     }
 

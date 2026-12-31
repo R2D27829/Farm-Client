@@ -164,6 +164,7 @@ code, pre {
   transition: opacity 420ms ease;
 }
 .cursor-glow.is-active { opacity: 1; }
+body > main:not(#main),
 body.site-inner > main,
 body.site-inner > .wrap {
   padding-top: calc(var(--header-h, 64px) + 32px) !important;
