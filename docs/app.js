@@ -391,7 +391,7 @@
       return;
     }
 
-    // Windows: v1.39.0+ is a full standalone installer with bundled addons
+    // Windows: v1.40.0+ is a full standalone installer with bundled addons
     const winAll = byOs('windows');
     const latestWinVer = winAll[0]?.ver || '';
     const winPool = latestWinVer === '1.38.0'

@@ -1,40 +1,40 @@
 [
   {
-    "tag_name": "v1.39.0",
-    "name": "Farm Client 1.39.0",
+    "tag_name": "v1.40.0",
+    "name": "Farm Client 1.40.0",
     "prerelease": false,
     "draft": false,
-    "published_at": "2026-12-30T15:50:00Z",
-    "html_url": "https://github.com/R2D27829/Farm-Client/releases/tag/v1.39.0",
+    "published_at": "2026-12-31T15:50:00Z",
+    "html_url": "https://github.com/R2D27829/Farm-Client/releases/tag/v1.40.0",
     "assets": [
       {
-        "name": "FarmClient-Setup-1.39.0-Windows-x64.exe",
+        "name": "FarmClient-Setup-1.40.0-Windows-x64.exe",
         "size": 113886207,
-        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-x64.exe",
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-x64.exe",
         "digest": "sha256:8110592564af1169fbd07e898317025fd064487f6aceb49360ac8d0158a4aa0a"
       },
       {
-        "name": "FarmClient-Setup-1.39.0-Windows-arm64.exe",
+        "name": "FarmClient-Setup-1.40.0-Windows-arm64.exe",
         "size": 109173697,
-        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-arm64.exe",
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-arm64.exe",
         "digest": "sha256:636e94957c1cd61cd973a0df7a50f5696c26336f8f36aa613fac64c194194881"
       },
       {
-        "name": "FarmClient-Setup-1.39.0-Windows-x64_Legacy.exe",
+        "name": "FarmClient-Setup-1.40.0-Windows-x64_Legacy.exe",
         "size": 72693255,
-        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-Setup-1.39.0-Windows-x64_Legacy.exe",
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-x64_Legacy.exe",
         "digest": "sha256:a67f2e0920c2a46b2ebc7f41fa644384484d4570f4ced6faf49c76a8067b2cc2"
       },
       {
-        "name": "FarmClient-1.39.0-Linux-x86_64.AppImage",
+        "name": "FarmClient-1.40.0-Linux-x86_64.AppImage",
         "size": 132123044,
-        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-1.39.0-Linux-x86_64.AppImage",
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-1.40.0-Linux-x86_64.AppImage",
         "digest": "sha256:8ebe77717f6129da1f02f08fc89fb3e3fd3494993641f1eef04b4b7d2959dd29"
       },
       {
-        "name": "FarmClient-1.39.0-Linux-arm64.AppImage",
+        "name": "FarmClient-1.40.0-Linux-arm64.AppImage",
         "size": 133365587,
-        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.39.0/FarmClient-1.39.0-Linux-arm64.AppImage",
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-1.40.0-Linux-arm64.AppImage",
         "digest": "sha256:c887dd2b2d689984e3d7185d303347d00c4513c55b45e50e14f3bcded98449bd"
       }
     ]
