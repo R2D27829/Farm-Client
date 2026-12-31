@@ -496,6 +496,13 @@
     if (isEn && !nativeEn) {
       const DICT = [
         ['Как в Clash Royale: лидер, соруководители, старейшины, общий чат, приглашения в мир и трофеи за часы в игре. То же самое — в лаунчере: Друзья → Клан.', 'Like Clash Royale: leader, co-leaders, elders, shared chat, world invites, and playtime trophies. Also available in the launcher: Friends → Clan.'],
+        ['Те же чаты, что во вкладке «Друзья → Мессенджер» лаунчера: пиши по @нику Discord или Minecraft. Сообщения шифруются и идут через ntfy.sh, офлайн хранятся до 12 ч.', 'Same chats as Friends → Messenger in the launcher: message by @Discord or Minecraft username. Messages are encrypted via ntfy.sh and cached offline up to 12h.'],
+        ['Впиши @ник друга сверху.', 'Enter a friend\'s @username above.'],
+        ['Выбери чат слева', 'Select a chat on the left'],
+        ['Переподключить', 'Reconnect'],
+        ['на связи как ', 'online as '],
+        ['Твой ник:', 'Your nick:'],
+        ['@ник друга', '@friend_nick'],
         ['Все версии и сборки', 'All versions & builds'],
         ['Все версии', 'All versions'],
         ['Скачать Farm Client', 'Download Farm Client'],
@@ -544,6 +551,12 @@
         for (const [ru, en] of DICT) {
           if (document.title.includes(ru)) document.title = document.title.replaceAll(ru, en);
         }
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+          const ph = el.getAttribute('placeholder') || '';
+          for (const [ru, en] of DICT) {
+            if (ph.includes(ru)) el.setAttribute('placeholder', ph.replaceAll(ru, en));
+          }
+        });
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walk.nextNode())) {
