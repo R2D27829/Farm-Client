@@ -1,5 +1,45 @@
 [
   {
+    "tag_name": "v1.41.0",
+    "name": "Farm Client 1.41.0",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2027-01-01T10:15:00Z",
+    "html_url": "https://github.com/R2D27829/Farm-Client/releases/tag/v1.41.0",
+    "assets": [
+      {
+        "name": "FarmClient-Setup-1.41.0-Windows-x64.exe",
+        "size": 113957421,
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-x64.exe",
+        "digest": "sha256:dad3afb4864bc335e314d069c3539f945c42d80892bfab5bcff3725b274eb5ef"
+      },
+      {
+        "name": "FarmClient-Setup-1.41.0-Windows-arm64.exe",
+        "size": 109232437,
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-arm64.exe",
+        "digest": "sha256:3f22891f5feaa48925f7700f4af62902de4cc12fa6a604da1e6da9be5f3a489d"
+      },
+      {
+        "name": "FarmClient-Setup-1.41.0-Windows-x64_Legacy.exe",
+        "size": 72757357,
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-x64_Legacy.exe",
+        "digest": "sha256:4aa204a1a06a4a6c7dabf5165955e7517eb87b0ad77007998f87077c4461f0da"
+      },
+      {
+        "name": "FarmClient-1.41.0-Linux-x86_64.AppImage",
+        "size": 132196897,
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-1.41.0-Linux-x86_64.AppImage",
+        "digest": "sha256:351c83d83d40689ef1253cb00f94c26fc252d846e456b9644f312c76528a96c8"
+      },
+      {
+        "name": "FarmClient-1.41.0-Linux-arm64.AppImage",
+        "size": 133439554,
+        "browser_download_url": "https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-1.41.0-Linux-arm64.AppImage",
+        "digest": "sha256:9096080daf8e3876025832a3c4ed6d00e6e45005a126bb1db98320f1b7a3d336"
+      }
+    ]
+  },
+  {
     "tag_name": "v1.40.0",
     "name": "Farm Client 1.40.0",
     "prerelease": false,

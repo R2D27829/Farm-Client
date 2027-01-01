@@ -2,14 +2,14 @@
 
 > Farm Client is a Minecraft launcher and Fabric client mod with ready-made modpacks, FPS optimization, friends, clans, messenger, free emotes and cosmetics. Supports Minecraft 1.16.5, 1.21.4, 1.21.11, and 26.3.
 
-Current version: 1.40.0 (released 2026-12-31).
+Current version: 1.41.0 (released 2027-01-01).
 
 ## Key Facts
 - Website (RU): https://r2d27829.github.io/Farm-Client/
 - Website (EN): https://r2d27829.github.io/Farm-Client/en.html
-- GitHub Releases: https://github.com/R2D27829/Farm-Client/releases/tag/v1.40.0
+- GitHub Releases: https://github.com/R2D27829/Farm-Client/releases/tag/v1.41.0
 - Supported Minecraft versions: 1.16.5, 1.21.4, 1.21.11, 26.3 (Fabric)
-- Supported platforms (v1.40.0): Windows 10/11 (x64, ARM64), Windows 7/8/8.1 (Legacy x64), Linux (x86_64, arm64 AppImage). Android and macOS builds are also available on the versions page.
+- Supported platforms (v1.41.0): Windows 10/11 (x64, ARM64), Windows 7/8/8.1 (Legacy x64), Linux (x86_64, arm64 AppImage). Android and macOS builds are also available on the versions page.
 - Pricing: The launcher is free. Emotes and cosmetics in the Wardrobe are free. Access to the Farm Client mod offers a 3-day trial and optional license plans (see buy.html).
 
 ## Features
@@ -34,9 +34,9 @@ Current version: 1.40.0 (released 2026-12-31).
 - [Terms (RU)](https://r2d27829.github.io/Farm-Client/terms.html)
 - [Terms (EN)](https://r2d27829.github.io/Farm-Client/terms-en.html)
 
-## Downloads (v1.40.0)
-- Windows x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-x64.exe
-- Windows ARM64: https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-arm64.exe
-- Windows 7/8/8.1 Legacy x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-Setup-1.40.0-Windows-x64_Legacy.exe
-- Linux x86_64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-1.40.0-Linux-x86_64.AppImage
-- Linux arm64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.40.0/FarmClient-1.40.0-Linux-arm64.AppImage
+## Downloads (v1.41.0)
+- Windows x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-x64.exe
+- Windows ARM64: https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-arm64.exe
+- Windows 7/8/8.1 Legacy x64: https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-Setup-1.41.0-Windows-x64_Legacy.exe
+- Linux x86_64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-1.41.0-Linux-x86_64.AppImage
+- Linux arm64 AppImage: https://github.com/R2D27829/Farm-Client/releases/download/v1.41.0/FarmClient-1.41.0-Linux-arm64.AppImage
