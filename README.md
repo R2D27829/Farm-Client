@@ -24,7 +24,7 @@
 ## 🇷🇺 Русский
 
 ### О проекте
-**Farm Client** — бесплатный лаунчер Minecraft и клиентский мод на Fabric. Лаунчер сам ставит игру, загрузчик, нужную версию Java и моды. Внутри — **свой сервер с друзьями без Radmin и настройки роутера (`playit.gg`)**, друзья, кланы, мессенджер, музыкальный экран с текстами песен, эмоции и бесплатная косметика.
+**Farm Client** — лаунчер Minecraft и клиентский мод на Fabric (3 дня бесплатный пробный доступ, дальше по лицензии). Лаунчер сам ставит игру, загрузчик, нужную версию Java и моды. Внутри — **свой сервер с друзьями без Radmin и настройки роутера (`playit.gg`)**, друзья, кланы, мессенджер, музыкальный экран с текстами песен, эмоции и косметика.
 
 ### Что нового в 1.41.1
 - **Встроенная вкладка «Серверы» (свой сервер на ПК в 1 клик):** поддержка **Paper, Purpur, Fabric, Forge, NeoForge и Vanilla** для всех версий от `1.7.10` / `1.12.2` до `26.4.1`.
@@ -60,7 +60,7 @@
 ## 🇬🇧 English
 
 ### About
-**Farm Client** is a Minecraft launcher and Fabric client mod designed to work together. The launcher installs Minecraft, the loader, Java, and mods automatically, and brings friends, clans, messaging, a music screen, emotes, and cosmetics into one place.
+**Farm Client** is a Minecraft launcher and Fabric client mod (3-day free trial, then paid license) designed to work together. The launcher installs Minecraft, the loader, Java, and mods automatically, and brings friends, clans, messaging, a music screen, emotes, and cosmetics into one place.
 
 ### What's new in 1.41.1
 - **Built-in `Servers` tab (host on PC in 1 click):** supports **Paper, Purpur, Fabric, Forge, NeoForge, and Vanilla** from Minecraft `1.7.10` / `1.12.2` up to `26.4.1`.

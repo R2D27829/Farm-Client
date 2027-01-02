@@ -7,7 +7,7 @@
 ## 1. Пост для Telegram / VK / Minecraft Inside / Ru-Minecraft (RU)
 
 **Заголовок:**
-> Свой сервер Minecraft с друзьями без Radmin и Hamachi — прямо в бесплатном лаунчере Farm Client 1.41.1
+> Свой сервер Minecraft с друзьями без Radmin и Hamachi — прямо в лаунчере Farm Client 1.41.1 (3 дня бесплатно)
 
 **Текст:**
 Надоело каждый раз настраивать Radmin VPN, Hamachi или пробрасывать порты на роутере?
@@ -27,7 +27,7 @@
 
 **Платформы:** Windows 10/11 (`x64` / `ARM64`), Windows 7/8 (`Legacy x64`), Linux (`AppImage`), Android (`APK`).
 
-Скачать бесплатно: https://r2d27829.github.io/Farm-Client/
+Скачать (3 дня бесплатно, дальше по лицензии): https://r2d27829.github.io/Farm-Client/
 Инструкция (сервер без Radmin): https://r2d27829.github.io/Farm-Client/play-with-friends.html
 
 ---
@@ -35,7 +35,7 @@
 ## 2. Post for Reddit / Discord (EN)
 
 **Title:**
-> Farm Client 1.41.1 — Free Minecraft Launcher with Built-in Server Hosting (Paper/Fabric/Forge/NeoForge + playit.gg, zero port forwarding)
+> Farm Client 1.41.1 — Minecraft Launcher with Built-in Server Hosting (Paper/Fabric/Forge/NeoForge + playit.gg, 3-day free trial)
 
 **Body:**
 I updated **Farm Client (v1.41.1)** with a built-in **Servers** tab so you can spin up a Minecraft server with friends straight from the launcher without Radmin/Hamachi or router port forwarding:

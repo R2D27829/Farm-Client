@@ -10,7 +10,7 @@ Current version: 1.41.1 (released 2027-01-02).
 - GitHub Releases: https://github.com/R2D27829/Farm-Client/releases/tag/v1.41.1
 - Supported Minecraft versions: 1.16.5, 1.21.4, 1.21.11, 26.3 (Fabric)
 - Supported platforms (v1.41.1): Windows 10/11 (x64, ARM64), Windows 7/8/8.1 (Legacy x64), Linux (x86_64, arm64 AppImage). Android and macOS builds are also available on the versions page.
-- Pricing: The launcher is free. Emotes and cosmetics in the Wardrobe are free. Access to the Farm Client mod offers a 3-day trial and optional license plans (see buy.html).
+- Pricing: Paid launcher & mod with a 3-day free trial (once per PC, no card required). Emotes and cosmetics in the Wardrobe are included with no extra coins (see buy.html).
 
 ## Features
 - Clean OLED black interface with a switchable "New / Classic" accent theme, snow effect, and track-adaptive glass UI
