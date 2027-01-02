@@ -79,6 +79,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://r2d27829.github.io/Farm-Client/chat.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://r2d27829.github.io/Farm-Client/u.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://r2d27829.github.io/Farm-Client/privacy.html</loc>
     <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://r2d27829.github.io/Farm-Client/privacy.html" />
