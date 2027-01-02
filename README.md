@@ -11,8 +11,9 @@
 [![Downloads](https://img.shields.io/github/downloads/R2D27829/Farm-Client/total?color=6fd36f)](https://github.com/R2D27829/Farm-Client/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows%20·%20Linux-222222)
 ![Fabric](https://img.shields.io/badge/Fabric-1.16.5%20→%2026.3-dbd0b4)
+![Servers](https://img.shields.io/badge/Servers-1.7.10%20→%2026.4.1-30d158)
 
-[**Сайт / Website**](https://r2d27829.github.io/Farm-Client/) · [**Тарифы / Pricing**](https://r2d27829.github.io/Farm-Client/buy.html) · [**Скачать / Download**](https://github.com/R2D27829/Farm-Client/releases/latest) · [История изменений / Changelog](CHANGELOG.md)
+[**Сайт / Website**](https://r2d27829.github.io/Farm-Client/) · [**Игра с друзьями / Servers**](https://r2d27829.github.io/Farm-Client/play-with-friends.html) · [**Тарифы / Pricing**](https://r2d27829.github.io/Farm-Client/buy.html) · [**Скачать / Download**](https://github.com/R2D27829/Farm-Client/releases/latest) · [История изменений / Changelog](CHANGELOG.md)
 
 [Русский](#-русский) · [English](#-english)
 
@@ -23,17 +24,18 @@
 ## 🇷🇺 Русский
 
 ### О проекте
-**Farm Client** — удобный лаунчер Minecraft и клиентский мод на Fabric. Лаунчер сам ставит игру, загрузчик, нужную версию Java и моды. Внутри — друзья, кланы, мессенджер, музыкальный экран, эмоции и косметика.
+**Farm Client** — бесплатный лаунчер Minecraft и клиентский мод на Fabric. Лаунчер сам ставит игру, загрузчик, нужную версию Java и моды. Внутри — **свой сервер с друзьями без Radmin и настройки роутера (`playit.gg`)**, друзья, кланы, мессенджер, музыкальный экран с текстами песен, эмоции и бесплатная косметика.
 
-### Что нового в 1.39.0
-- **Два стиля интерфейса — `Новый` и `Классика`:** чистый чёрный стиль с белыми акцентами в режиме `Новый` и тёплая золотая классика. Переключатель работает сразу на сайте, в лаунчере и в установщике.
-- **Фон и стекло под музыку:** интерфейс подстраивается под обложку играющего трека — полупрозрачные карточки и гардероб, удобный плеер, меню выбора версий и снег поверх всех экранов.
-- **Чистый интерфейс и бесплатный гардероб:** убраны лишние панели и дублирующиеся разделы, эмодзи заменены на аккуратные иконки. Монеты Farm Coins отменены — эмоции и косметика теперь открыты бесплатно.
-- **Удобнее настройки и вход:** управление стилем, снегом и прозрачностью собрано в разделе «Язык и интерфейс». Убран вход через VK ID, улучшены подсказки при проблемах с сетью.
-- **Сайт:** главная кнопка скачивания сама подбирает подходящую версию под твою систему, обновлены скриншоты и мобильная версия.
-- **Всё в одном комплекте:** дополнительные эмоции, быстрые команды и улучшения чата ставятся автоматически вместе с лаунчером.
+### Что нового в 1.41.1
+- **Встроенная вкладка «Серверы» (свой сервер на ПК в 1 клик):** поддержка **Paper, Purpur, Fabric, Forge, NeoForge и Vanilla** для всех версий от `1.7.10` / `1.12.2` до `26.4.1`.
+- **Игра с друзьями без Radmin и открытия портов:** встроенный туннель **`playit.gg`** с сохранением адреса и копированием IP в 1 клик.
+- **Пресеты, моды и сейфы:** пресеты **«Оптимизация»** (`Spark` / `Lithium + FerriteCore`) и **«Голосовой чат»** (`Simple Voice Chat`), поиск и установка модов/плагинов из Modrinth, управление `.jar`, автобэкап мира при запуске (5 копий), перенос одиночного мира на сервер и редактор `server.properties`.
+- **Управление игроками в 1 клик:** живой список онлайн-игроков с кнопками **OP**, **Снять OP**, **+ Whitelist**, **Кик** и **Бан** без ввода ника, живой таймер аптайма и кнопки **«В чат клана»** / **«В Discord»**.
+- **Автоподбор Java и быстрый вход:** автоматический выбор Java 8 / 17 / 21 под версию сервера и кнопка **«Зайти»** с автоподключением.
+- **Из 1.40.0 и 1.39.0:** рекомендации текстов песен от игроков, смена аккаунта в 1 клик, код стиля (`FC1-...`), OLED-тема `Новый / Классика`, бесплатный гардероб и снег поверх всех экранов.
 
 ### Основные возможности
+- **Хостинг серверов на ПК:** Paper / Purpur / Fabric / Forge / NeoForge / Vanilla (`1.7.10` – `26.4.1`), Modrinth, бэкапы, туннель `playit.gg`.
 - **Лаунчер:** поддержка Fabric `1.16.5`, `1.21.4`, `1.21.11` и `26.3`, отдельные сборки, профили производительности, каталог модов, облачные конфиги и музыкальный плеер с текстами песен.
 - **Социальное:** друзья, кланы, мессенджер, быстрый вход на серверы и миры друзей.
 - **Эмоции и косметика:** бесплатный гардероб, колесо эмоций, плащи и крылья.
@@ -60,13 +62,13 @@
 ### About
 **Farm Client** is a Minecraft launcher and Fabric client mod designed to work together. The launcher installs Minecraft, the loader, Java, and mods automatically, and brings friends, clans, messaging, a music screen, emotes, and cosmetics into one place.
 
-### What's new in 1.39.0
-- **Two UI styles — `New` and `Classic`:** a clean black interface with crisp white accents in `New`, and the warm gold `Classic` look across the website, launcher, and installer.
-- **Music-aware glass UI:** cards, wardrobe, version picker, and mini-player adapt to the currently playing track cover with improved readability and snowfall across all screens.
-- **Cleaner layout & free Wardrobe:** removed redundant panels and duplicate sections, replaced emojis with clean icons, and removed Farm Coins — all emotes and cosmetics are now free.
-- **Simpler settings & login:** style, snow, and glass controls now live in Language & Interface. Removed VK ID login and improved network troubleshooting hints.
-- **Website:** the main download button automatically detects your system, with updated screenshots and mobile layout improvements.
-- **Bundled extras:** extra emotes, quick commands, and chat improvements are installed automatically with the launcher.
+### What's new in 1.41.1
+- **Built-in `Servers` tab (host on PC in 1 click):** supports **Paper, Purpur, Fabric, Forge, NeoForge, and Vanilla** from Minecraft `1.7.10` / `1.12.2` up to `26.4.1`.
+- **Play with friends with zero port forwarding:** built-in **`playit.gg`** tunnel with saved address and 1-click IP copy — no Radmin or Hamachi needed.
+- **Presets, Modrinth addons & backups:** starter presets (**Optimization** `Spark` / `Lithium + FerriteCore` and **Simple Voice Chat**), Modrinth search & install, `.jar` toggle/remove manager, auto-backup on start (keeps 5 copies), 1-click singleplayer world import, and `server.properties` editor.
+- **1-click player management:** live online list with **OP**, **Deop**, **+ Whitelist**, **Kick**, and **Ban** without typing nicknames, live uptime timer, and **Send to clan chat** / **Discord** buttons.
+- **Auto Java & quick join:** picks Java 8 / 17 / 21 automatically for the selected Minecraft version, and the **Join** button launches straight into your server.
+- **From 1.40.0 & 1.39.0:** community lyrics recommendations, 1-click account switcher, shareable style codes (`FC1-...`), OLED `New / Classic` theme, free Wardrobe, and snowfall across all screens.
 
 ### Supported Platforms
 - **Windows 10 / 11** (`x64` & `ARM64`)
