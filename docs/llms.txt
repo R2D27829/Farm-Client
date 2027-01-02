@@ -14,6 +14,7 @@ Current version: 1.41.0 (released 2027-01-01).
 
 ## Features
 - Clean OLED black interface with a switchable "New / Classic" accent theme, snow effect, and track-adaptive glass UI
+- Built-in Server Hosting tab: create and run Paper, Purpur, Fabric, Forge, NeoForge, or Vanilla servers (1.7.10 / 1.12.2 to 26.4.1) with automatic Java selection, Modrinth mods/plugins installer, world backups/import, and built-in playit.gg tunnel
 - Built-in mod management and ready-made performance profiles for weak, medium, and strong PCs
 - Accounts: Offline, Microsoft, Ely.by, plus optional Farm ID with Discord/Telegram/Google login
 - Social: friends list, clans, gallery of community themes/configs/modpacks, and built-in messenger
